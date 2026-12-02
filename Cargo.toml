@@ -42,6 +42,9 @@ globset = "0.4"
 # Test deps
 tempfile = "3"
 
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.release]
 codegen-units = 1
 opt-level = 3
