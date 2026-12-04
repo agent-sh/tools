@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { PermissionHook, PermissionPolicy } from "@agent-sh/harness-core";
+import type { PermissionHook, PermissionPolicy } from "@avifen/harness-core";
 import {
   FilesystemSkillRegistry,
   skill,

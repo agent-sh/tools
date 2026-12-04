@@ -163,7 +163,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "Repair loop for failed patches" / "structured fuzzy match on edit failure"
 - "Lint-gate on edit / validate hook on file write"
 - "Virtual filesystem agent state vs real disk edits"
-- "Write tool spec for TypeScript agent library" / "@agent-sh/harness Write tool"
+- "Write tool spec for TypeScript agent library" / "@avifen/harness Write tool"
 
 ### testing-harness-tools.md
 - "How should I test an LLM tool?" / "How do I test a harness tool?"
@@ -234,7 +234,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "Cross-harness comparison of Glob tool schemas" / "Claude Code vs Gemini vs OpenCode vs Continue"
 - "LangChain FileSearchTool — how does it differ from Claude's Glob?"
 - "Why does the Glob tool description include `use the Agent tool instead`?"
-- "How should we design the Glob tool for @agent-sh/harness-*?" / "harness-glob design"
+- "How should we design the Glob tool for @avifen/harness-*?" / "harness-glob design"
 - "What error messages should Glob emit when no matches are found?"
 - "What error type enum should Glob expose?" / "PATH_NOT_IN_WORKSPACE / GLOB_EXECUTION_ERROR"
 - "How do I prevent Bash(find) bypass when I have a Glob tool?"
@@ -267,8 +267,8 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "Which capabilities live only in MCP?" / "git, SQL, time, knowledge-graph memory"
 - "Same tool different names" / "Read vs read_file vs read_text_file vs open"
 - "Same name different shapes" / "Read / Edit / Grep schema fragmentation"
-- "What tool should @agent-sh/harness-* build next?" / "Bash > WebFetch > AskUserQuestion > LSP"
-- "Why is Bash the highest-priority next tool for @agent-sh/harness-*?"
+- "What tool should @avifen/harness-* build next?" / "Bash > WebFetch > AskUserQuestion > LSP"
+- "Why is Bash the highest-priority next tool for @avifen/harness-*?"
 - "Why is Aider's tool surface empty?" / "Aider as no-function-calling outlier"
 - "How many tools does Claude Code have?" (30+ as of 2026)
 - "Is there a harness with an LSP tool?" (Claude Code `LSP`, OpenCode `lsp` experimental)
@@ -350,7 +350,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "banning file-edit-via-bash in tool description (Continue.dev pattern)"
 - "E2B default timeout / sandbox idle"
 - "PTY-backed shell tools — when and why"
-- "@agent-sh/harness Bash spec" / "@agent-sh/harness exec design"
+- "@avifen/harness Bash spec" / "@avifen/harness exec design"
 - "createBashPermissionPolicy({allow, deny, fallback})"
 - "SandboxAdapter interface — docker / firejail / e2b as separate packages"
 
@@ -425,7 +425,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "Caching WebFetch results — library or harness concern?"
 - "Permission hook contract for WebFetch — url / host / format / conversationUrls fields"
 - "createWebFetchPermissionPolicy({allow, deny, fallback}) — domain-pattern allowlist"
-- "@agent-sh/harness WebFetch spec" / "@agent-sh/harness-webfetch package design"
+- "@avifen/harness WebFetch spec" / "@avifen/harness-webfetch package design"
 - "Why WebFetch (not url_fetch or fetch or web_get) — training signal"
 - "Simon Willison lethal trifecta" / "private data + untrusted content + exfiltration"
 - "WebSearch vs WebFetch — discovery vs retrieval"
@@ -477,7 +477,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "`LspClient` adapter interface" / "pluggable LSP boundary for the library"
 - "Why not auto-install LSP binaries?" (OpenCode does; library should NOT — build reproducibility)
 - "Three schools of code intelligence" / "LSP-native vs tree-sitter-static vs index-and-rank"
-- "@agent-sh/harness LSP spec" / "`@agent-sh/harness-lsp` package design"
+- "@avifen/harness LSP spec" / "`@avifen/harness-lsp` package design"
 - "Workspace-symbol query minimum length" / "result caps (200) on references/symbols"
 - "Why is LSP the highest-leverage unshipped tool?" (ecosystem gap; only Claude Code + OpenCode experimental)
 - "Find-and-rename symbol as a tool — ecosystem gap" / "why nobody has solved this"
@@ -522,7 +522,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 - "Why are skills autonomous-aligned but ask is HITL?"
 - "What problems do skills solve that a pre-baked system prompt doesn't?"
 - "Concrete autonomous-skill examples" / "code-review / migrate-to-typescript / api-conventions / pre-commit-fixer"
-- "Should @agent-sh/harness-* ship a skill tool?" / "harness-skill spec"
+- "Should @avifen/harness-* ship a skill tool?" / "harness-skill spec"
 - "Skill tool input schema — `{ name, arguments? }`"
 - "Skill tool output — discriminated union — ok/not_found/permission_denied/outside_workspace/disabled/invalid_frontmatter/error"
 - "SkillRegistry interface — pluggable skill discovery"
@@ -697,7 +697,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 | truncation marker design | glob-impl-and-prompts-in-major-tools.md |
 | optional-path footgun / "undefined" string | glob-impl-and-prompts-in-major-tools.md |
 | Bash(find) bypass / find anti-pattern | glob-impl-and-prompts-in-major-tools.md, agent-search-tools.md |
-| Glob tool design for @agent-sh/harness | glob-impl-and-prompts-in-major-tools.md |
+| Glob tool design for @avifen/harness | glob-impl-and-prompts-in-major-tools.md |
 | PATH_NOT_IN_WORKSPACE error (Gemini) | glob-impl-and-prompts-in-major-tools.md |
 | GLOB_EXECUTION_ERROR | glob-impl-and-prompts-in-major-tools.md |
 | use Agent/Task tool for open-ended search | glob-impl-and-prompts-in-major-tools.md |
@@ -790,14 +790,14 @@ Use this knowledge when the user asks about any of the following. Match liberall
 | autonomous agent Write tool | agent-write-across-ecosystems.md |
 | stale-read detection / read-ledger | agent-write-across-ecosystems.md, testing-harness-tools.md |
 | transactional multi-file edit / begin_edit commit_edit | agent-write-across-ecosystems.md |
-| @agent-sh/harness Write spec | agent-write-across-ecosystems.md, testing-harness-tools.md |
-| @agent-sh/harness Glob spec | glob-impl-and-prompts-in-major-tools.md |
-| @agent-sh/harness Bash spec / @agent-sh/harness exec design | exec-tool-design-across-harnesses.md |
-| @agent-sh/harness WebFetch spec / @agent-sh/harness-webfetch package | webfetch-tool-design-across-harnesses.md |
-| @agent-sh/harness LSP spec / @agent-sh/harness-lsp package | lsp-tool-design-across-harnesses.md |
-| @agent-sh/harness Skill spec / @agent-sh/harness-skill package | skill-tool-design-across-harnesses.md, skill-tool-in-autonomous-agents.md |
-| @agent-sh/harness Skill autonomous-mode extensions | skill-tool-in-autonomous-agents.md |
-| @agent-sh/harness next-tool recommendation (Bash / WebFetch / Ask / LSP / Skill) | harness-tool-surface-audit.md, webfetch-tool-design-across-harnesses.md, lsp-tool-design-across-harnesses.md, skill-tool-design-across-harnesses.md |
+| @avifen/harness Write spec | agent-write-across-ecosystems.md, testing-harness-tools.md |
+| @avifen/harness Glob spec | glob-impl-and-prompts-in-major-tools.md |
+| @avifen/harness Bash spec / @avifen/harness exec design | exec-tool-design-across-harnesses.md |
+| @avifen/harness WebFetch spec / @avifen/harness-webfetch package | webfetch-tool-design-across-harnesses.md |
+| @avifen/harness LSP spec / @avifen/harness-lsp package | lsp-tool-design-across-harnesses.md |
+| @avifen/harness Skill spec / @avifen/harness-skill package | skill-tool-design-across-harnesses.md, skill-tool-in-autonomous-agents.md |
+| @avifen/harness Skill autonomous-mode extensions | skill-tool-in-autonomous-agents.md |
+| @avifen/harness next-tool recommendation (Bash / WebFetch / Ask / LSP / Skill) | harness-tool-surface-audit.md, webfetch-tool-design-across-harnesses.md, lsp-tool-design-across-harnesses.md, skill-tool-design-across-harnesses.md |
 | virtual filesystem (agent state) | agent-write-across-ecosystems.md |
 | Claude Code tool list (2026) | harness-tool-surface-audit.md |
 | Claude Code Monitor tool | harness-tool-surface-audit.md, exec-tool-design-across-harnesses.md |
@@ -1080,7 +1080,7 @@ Use this knowledge when the user asks about any of the following. Match liberall
 | Claude.ai custom skills / Settings > Features zip upload | skill-tool-design-across-harnesses.md |
 | autonomous-aligned skill use cases (code-review / migrate-to-typescript / api-conventions) | skill-tool-design-across-harnesses.md |
 | skill descriptions — third person, gerund form, front-load trigger | skill-tool-design-across-harnesses.md |
-| @agent-sh/harness-skill package / SkillRegistry / FilesystemSkillRegistry | skill-tool-design-across-harnesses.md, skill-tool-in-autonomous-agents.md |
+| @avifen/harness-skill package / SkillRegistry / FilesystemSkillRegistry | skill-tool-design-across-harnesses.md, skill-tool-in-autonomous-agents.md |
 | Voyager skill library (Wang et al. 2023) | skill-tool-in-autonomous-agents.md |
 | Voyager JavaScript skill functions / embedding retrieval | skill-tool-in-autonomous-agents.md |
 | Voyager automatic curriculum / iterative prompting / self-verification | skill-tool-in-autonomous-agents.md |

@@ -1,22 +1,24 @@
-# @agent-sh/harness-write
+# @avifen/harness-write
 
 Atomic file write + `edit` + `multi_edit` with read-before-edit ledger, OLD_STRING_NOT_UNIQUE match locations, and fuzzy candidate suggestions on miss.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-write
+npm install @avifen/harness-write
 ```
+
+From the next npm release this package is `@avifen/harness-write`. `@agent-sh/harness-write` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { edit } from "@agent-sh/harness-write";
-import { InMemoryLedger } from "@agent-sh/harness-core";
+import { edit } from "@avifen/harness-write";
+import { InMemoryLedger } from "@avifen/harness-core";
 
 const ledger = new InMemoryLedger();
 // ... after the model Reads the file, the read-executor records into ledger ...

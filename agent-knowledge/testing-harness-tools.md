@@ -3,7 +3,7 @@
 **Generated**: 2026-04-20
 **Sources**: 20 analyzed (14 external + 6 in-repo anchors)
 **Depth**: medium
-**Scope**: Specific to `@agent-sh/harness-*` — a TypeScript library shipping
+**Scope**: Specific to `@avifen/harness-*` — a TypeScript library shipping
 LLM-facing tools (Read, Write, Edit, MultiEdit, soon Grep/Glob) that are
 consumed by probabilistic models (Claude, GPT, Qwen, Llama), not deterministic
 callers. If you came here looking for generic unit-testing advice, leave.

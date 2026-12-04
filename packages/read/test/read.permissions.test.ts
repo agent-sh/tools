@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
 import { read } from "../src/read.js";
 import { makeSession, makeTempDir, writeFixture } from "./helpers.js";
 

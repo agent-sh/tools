@@ -1,6 +1,6 @@
-import { grep, grepToolDefinition } from "@agent-sh/harness-grep";
-import type { GrepSessionConfig } from "@agent-sh/harness-grep";
-import { formatToolError } from "@agent-sh/harness-core";
+import { grep, grepToolDefinition } from "@avifen/harness-grep";
+import type { GrepSessionConfig } from "@avifen/harness-grep";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

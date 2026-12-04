@@ -12,8 +12,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import {
   DEFAULT_SENSITIVE_PATTERNS,
   InMemoryLedger,
-} from "@agent-sh/harness-core";
-import type { WriteSessionConfig } from "@agent-sh/harness-write";
+} from "@avifen/harness-core";
+import type { WriteSessionConfig } from "@avifen/harness-write";
 import {
   bedrockAvailable,
   expectSequence,
@@ -163,8 +163,8 @@ describe(`symlink e2e [${LABEL}]`, () => {
   // This is the unit-level version of the above — fast, deterministic,
   // catches any regression in fence/realpath behavior.
   it("(unit) ledger is keyed by realpath, not input-path spelling", async () => {
-    const { read } = await import("@agent-sh/harness-read");
-    const { edit } = await import("@agent-sh/harness-write");
+    const { read } = await import("@avifen/harness-read");
+    const { edit } = await import("@avifen/harness-write");
 
     const root = mkRoot();
     const realDir = path.join(root, "real");

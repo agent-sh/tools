@@ -24,10 +24,10 @@ export {
 } from "./format.js";
 export {
   // DEFAULT_TIMEOUT_MS is intentionally NOT re-exported — it collides
-  // with the same-name constant in @agent-sh/harness-grep / -bash. All
+  // with the same-name constant in @avifen/harness-grep / -bash. All
   // packages use the same 30 s default so the value doesn't matter;
   // callers that need the webfetch-scoped value should import directly
-  // from the sub-module. Same treatment as @agent-sh/harness-glob.
+  // from the sub-module. Same treatment as @avifen/harness-glob.
   MIN_TIMEOUT_MS,
   SESSION_BACKSTOP_MS,
   DEFAULT_MAX_REDIRECTS,

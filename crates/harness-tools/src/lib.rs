@@ -1,5 +1,5 @@
 //! `harness-tools` — umbrella re-export of the `harness-*` AI agent tool
-//! family. Matches the npm umbrella `@agent-sh/harness-tools`.
+//! family. Matches the npm umbrella `@avifen/harness-tools`.
 //!
 //! Each tool is re-exposed under its own module so imports stay local
 //! and explicit:

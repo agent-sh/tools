@@ -1,4 +1,4 @@
-# @agent-sh/harness-core
+# @avifen/harness-core
 
 ## 0.9.2
 

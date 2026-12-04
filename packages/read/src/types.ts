@@ -4,7 +4,7 @@ import type {
   PermissionPolicy,
   ReadOperations,
   ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 
 export interface ReadParams {
   readonly path: string;

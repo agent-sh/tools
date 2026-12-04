@@ -1,21 +1,23 @@
-# @agent-sh/harness-read
+# @avifen/harness-read
 
 Safe, bounded, line-numbered file reading with pagination, binary refusal, and fuzzy-sibling NOT_FOUND.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-read
+npm install @avifen/harness-read
 ```
+
+From the next npm release this package is `@avifen/harness-read`. `@agent-sh/harness-read` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { read } from "@agent-sh/harness-read";
+import { read } from "@avifen/harness-read";
 
 const r = await read(
   { path: "src/index.ts", offset: 1, limit: 200 },

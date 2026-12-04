@@ -51,7 +51,7 @@ importers:
 
   packages/bash:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       valibot:
@@ -76,7 +76,7 @@ importers:
 
   packages/batch:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       tinyglobby:
@@ -126,7 +126,7 @@ importers:
 
   packages/glob:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       picomatch:
@@ -160,7 +160,7 @@ importers:
 
   packages/grep:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       ripgrep:
@@ -188,37 +188,37 @@ importers:
 
   packages/harness-e2e:
     dependencies:
-      '@agent-sh/harness-bash':
+      '@avifen/harness-bash':
         specifier: workspace:*
         version: link:../bash
-      '@agent-sh/harness-batch':
+      '@avifen/harness-batch':
         specifier: workspace:*
         version: link:../batch
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
-      '@agent-sh/harness-glob':
+      '@avifen/harness-glob':
         specifier: workspace:*
         version: link:../glob
-      '@agent-sh/harness-grep':
+      '@avifen/harness-grep':
         specifier: workspace:*
         version: link:../grep
-      '@agent-sh/harness-lsp':
+      '@avifen/harness-lsp':
         specifier: workspace:*
         version: link:../lsp
-      '@agent-sh/harness-read':
+      '@avifen/harness-read':
         specifier: workspace:*
         version: link:../read
-      '@agent-sh/harness-skill':
+      '@avifen/harness-skill':
         specifier: workspace:*
         version: link:../skill
-      '@agent-sh/harness-webfetch':
+      '@avifen/harness-webfetch':
         specifier: workspace:*
         version: link:../webfetch
-      '@agent-sh/harness-websearch':
+      '@avifen/harness-websearch':
         specifier: workspace:*
         version: link:../websearch
-      '@agent-sh/harness-write':
+      '@avifen/harness-write':
         specifier: workspace:*
         version: link:../write
     devDependencies:
@@ -243,7 +243,7 @@ importers:
 
   packages/lsp:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       valibot:
@@ -274,7 +274,7 @@ importers:
 
   packages/read:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       valibot:
@@ -299,7 +299,7 @@ importers:
 
   packages/skill:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       valibot:
@@ -324,37 +324,37 @@ importers:
 
   packages/tools:
     dependencies:
-      '@agent-sh/harness-bash':
+      '@avifen/harness-bash':
         specifier: workspace:*
         version: link:../bash
-      '@agent-sh/harness-batch':
+      '@avifen/harness-batch':
         specifier: workspace:*
         version: link:../batch
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
-      '@agent-sh/harness-glob':
+      '@avifen/harness-glob':
         specifier: workspace:*
         version: link:../glob
-      '@agent-sh/harness-grep':
+      '@avifen/harness-grep':
         specifier: workspace:*
         version: link:../grep
-      '@agent-sh/harness-lsp':
+      '@avifen/harness-lsp':
         specifier: workspace:*
         version: link:../lsp
-      '@agent-sh/harness-read':
+      '@avifen/harness-read':
         specifier: workspace:*
         version: link:../read
-      '@agent-sh/harness-skill':
+      '@avifen/harness-skill':
         specifier: workspace:*
         version: link:../skill
-      '@agent-sh/harness-webfetch':
+      '@avifen/harness-webfetch':
         specifier: workspace:*
         version: link:../webfetch
-      '@agent-sh/harness-websearch':
+      '@avifen/harness-websearch':
         specifier: workspace:*
         version: link:../websearch
-      '@agent-sh/harness-write':
+      '@avifen/harness-write':
         specifier: workspace:*
         version: link:../write
       typebox:
@@ -385,10 +385,10 @@ importers:
 
   packages/web-mcp:
     dependencies:
-      '@agent-sh/harness-webfetch':
+      '@avifen/harness-webfetch':
         specifier: workspace:*
         version: link:../webfetch
-      '@agent-sh/harness-websearch':
+      '@avifen/harness-websearch':
         specifier: workspace:*
         version: link:../websearch
       '@modelcontextprotocol/sdk':
@@ -416,7 +416,7 @@ importers:
 
   packages/webfetch:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       '@mozilla/readability':
@@ -459,7 +459,7 @@ importers:
 
   packages/websearch:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
       undici:
@@ -487,10 +487,10 @@ importers:
 
   packages/write:
     dependencies:
-      '@agent-sh/harness-core':
+      '@avifen/harness-core':
         specifier: workspace:*
         version: link:../core
-      '@agent-sh/harness-read':
+      '@avifen/harness-read':
         specifier: workspace:*
         version: link:../read
       valibot:

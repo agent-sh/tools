@@ -5,9 +5,9 @@ import {
   writeToolDefinition,
   editToolDefinition,
   multieditToolDefinition,
-} from "@agent-sh/harness-write";
-import type { WriteSessionConfig } from "@agent-sh/harness-write";
-import { formatToolError } from "@agent-sh/harness-core";
+} from "@avifen/harness-write";
+import type { WriteSessionConfig } from "@avifen/harness-write";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

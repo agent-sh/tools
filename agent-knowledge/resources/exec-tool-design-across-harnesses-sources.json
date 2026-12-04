@@ -299,7 +299,7 @@
         "Linux namespaces + seccomp-bpf primitives; lightweight C with minimal dependencies.",
         "Pre-configured profiles for 1000+ desktop apps.",
         "Agent harness integration: prefix subprocess with `firejail`, use `--private`, `--net=none`, `--noprofile` for isolation.",
-        "Candidate for an @agent-sh/harness-sandbox-firejail adapter package."
+        "Candidate for an @avifen/harness-sandbox-firejail adapter package."
       ]
     }
   ]

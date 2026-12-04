@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import readline from "node:readline";
 import { Readable } from "node:stream";
-import type { ReadOperations } from "@agent-sh/harness-core";
+import type { ReadOperations } from "@avifen/harness-core";
 import {
   MAX_BYTES,
   MAX_LINE_LENGTH,

@@ -1,7 +1,7 @@
 import type {
   PermissionPolicy,
   ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 
 export type WebSearchTimeRange = "day" | "week" | "month" | "year" | "all";
 export type WebSearchSafeSearch = "off" | "moderate" | "strict";

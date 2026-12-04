@@ -5,7 +5,7 @@ import {
   withFileLock,
   type ReadOperations,
   type ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import { fencePath, resolvePath, resolveSession, sha256Hex } from "./fence.js";
 import { formatWriteSuccess } from "./format.js";
 import { safeParseWriteParams } from "./schema.js";

@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { closeSync, constants, createWriteStream, existsSync, fstatSync, openSync, readSync, readFileSync, readdirSync, unlinkSync } from "node:fs";
-import { ensurePrivateDirectory, openPrivateFile, replacePrivateFile } from "@agent-sh/harness-core";
+import { ensurePrivateDirectory, openPrivateFile, replacePrivateFile } from "@avifen/harness-core";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";

@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import { MAX_URL_LENGTH } from "./constants.js";
 import type { WebFetchParams } from "./types.js";
 

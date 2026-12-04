@@ -1,4 +1,4 @@
-//! Grep tool — Rust port of `@agent-sh/harness-grep`.
+//! Grep tool — Rust port of `@avifen/harness-grep`.
 //!
 //! Conforms to `agent-knowledge/design/grep.md` (language-neutral spec).
 //! Public surface mirrors the TS package: `grep(params, session)`

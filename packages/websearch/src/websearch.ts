@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { toolError, type ToolError } from "@agent-sh/harness-core";
+import { toolError, type ToolError } from "@avifen/harness-core";
 import {
   DEFAULT_CATEGORIES,
   DEFAULT_COUNT,

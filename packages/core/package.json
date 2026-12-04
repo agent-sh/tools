@@ -1,7 +1,7 @@
 {
-  "name": "@agent-sh/harness-core",
+  "name": "@avifen/harness-core",
   "version": "0.9.2",
-  "description": "Shared types, permissions, ledger, cache, and LLM tool-adapter emitters for @agent-sh/harness-* tools",
+  "description": "Shared types, permissions, ledger, cache, and LLM tool-adapter emitters for @avifen/harness-* tools",
   "keywords": [
     "ai",
     "agent",

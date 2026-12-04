@@ -1,21 +1,23 @@
-# @agent-sh/harness-glob
+# @avifen/harness-glob
 
 File discovery by pattern. Ignore-aware, mtime-sorted, workspace-fenced.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-glob
+npm install @avifen/harness-glob
 ```
+
+From the next npm release this package is `@avifen/harness-glob`. `@agent-sh/harness-glob` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { glob } from "@agent-sh/harness-glob";
+import { glob } from "@avifen/harness-glob";
 
 const r = await glob(
   { pattern: "**/*.ts", head_limit: 100 },

@@ -1,16 +1,16 @@
-# @agent-sh/harness-webfetch
+# @avifen/harness-webfetch
 
 HTTP GET/POST with tool-layer SSRF defense, readability+markdown extraction, redirect-chain reporting, and per-session cache.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Use from Claude Code or Codex (no code)
 
-[`@agent-sh/harness-web-mcp`](https://www.npmjs.com/package/@agent-sh/harness-web-mcp) serves this tool (together with `websearch`) over MCP:
+[`@avifen/harness-web-mcp`](https://www.npmjs.com/package/@avifen/harness-web-mcp) serves this tool (together with `websearch`) over MCP:
 
 ```sh
-claude mcp add -s user harness-web -- npx -y @agent-sh/harness-web-mcp
-codex mcp add harness-web -- npx -y @agent-sh/harness-web-mcp
+claude mcp add -s user harness-web -- npx -y @avifen/harness-web-mcp
+codex mcp add harness-web -- npx -y @avifen/harness-web-mcp
 ```
 
 SSRF defenses stay on; `HARNESS_WEB_FETCH_ALLOW_LOOPBACK=1` opts into localhost. See the [web-mcp README](https://github.com/agent-sh/tools/tree/main/packages/web-mcp#readme) for configuration and config-file setups.
@@ -18,15 +18,17 @@ SSRF defenses stay on; `HARNESS_WEB_FETCH_ALLOW_LOOPBACK=1` opts into localhost.
 ## Install
 
 ```sh
-npm install @agent-sh/harness-webfetch
+npm install @avifen/harness-webfetch
 ```
+
+From the next npm release this package is `@avifen/harness-webfetch`. `@agent-sh/harness-webfetch` stays at its last published version, 0.9.2.
 
 Requires Node 22.22.2+, 24.15.0+ or 26+.
 
 ## Usage
 
 ```ts
-import { webfetch, makeSessionCache } from "@agent-sh/harness-webfetch";
+import { webfetch, makeSessionCache } from "@avifen/harness-webfetch";
 
 const session = {
   permissions: { roots: [], sensitivePatterns: [], unsafeAllowFetchWithoutHook: true },

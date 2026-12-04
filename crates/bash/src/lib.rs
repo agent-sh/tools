@@ -1,4 +1,4 @@
-//! Bash tool — Rust port of `@agent-sh/harness-bash`.
+//! Bash tool — Rust port of `@avifen/harness-bash`.
 //!
 //! Conforms to `agent-knowledge/design/bash.md`. Same contract as the
 //! TS package: `bash` / `bash_output` / `bash_kill` with a session

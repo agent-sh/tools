@@ -1,4 +1,4 @@
-# @agent-sh/harness-web-mcp
+# @avifen/harness-web-mcp
 
 ## 0.2.2
 

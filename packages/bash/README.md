@@ -1,21 +1,23 @@
-# @agent-sh/harness-bash
+# @avifen/harness-bash
 
 Shell with tokio-style cwd-carry, inactivity + wall-clock timeouts, head+tail spill-to-file on overflow, and background jobs.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-bash
+npm install @avifen/harness-bash
 ```
+
+From the next npm release this package is `@avifen/harness-bash`. `@agent-sh/harness-bash` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { bash, bashOutput, bashKill, createLocalBashExecutor } from "@agent-sh/harness-bash";
+import { bash, bashOutput, bashKill, createLocalBashExecutor } from "@avifen/harness-bash";
 
 const session = {
   cwd: process.cwd(),

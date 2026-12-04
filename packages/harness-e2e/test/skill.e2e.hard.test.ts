@@ -7,13 +7,13 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import type { PermissionHook } from "@agent-sh/harness-core";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
+import type { PermissionHook } from "@avifen/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
 import type {
   SkillPermissionPolicy,
   SkillSessionConfig,
-} from "@agent-sh/harness-skill";
-import { FilesystemSkillRegistry } from "@agent-sh/harness-skill";
+} from "@avifen/harness-skill";
+import { FilesystemSkillRegistry } from "@avifen/harness-skill";
 import {
   bedrockAvailable,
   loadDotEnv,

@@ -2,7 +2,7 @@ import type {
   PermissionPolicy,
   ReadOperations,
   ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 
 export type GrepOutputMode = "files_with_matches" | "content" | "count";
 

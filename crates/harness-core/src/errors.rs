@@ -3,7 +3,7 @@ use serde_json::Value;
 
 /// Stable set of machine-readable error codes emitted by any harness tool.
 ///
-/// Mirrors `ToolErrorCode` in `@agent-sh/harness-core`. The string form on
+/// Mirrors `ToolErrorCode` in `@avifen/harness-core`. The string form on
 /// the wire uses the snake_case-ish shape the TS side has been shipping
 /// (`NOT_FOUND`, `INVALID_PARAM`, ...) so a TS consumer parsing the
 /// JSON-RPC result of a Rust tool sees the same codes it's already

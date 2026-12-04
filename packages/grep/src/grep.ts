@@ -1,4 +1,4 @@
-import { toolError, type ToolError } from "@agent-sh/harness-core";
+import { toolError, type ToolError } from "@avifen/harness-core";
 import {
   DEFAULT_HEAD_LIMIT,
   DEFAULT_OFFSET,

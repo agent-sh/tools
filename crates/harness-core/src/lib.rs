@@ -1,6 +1,6 @@
-//! Shared types for the @agent-sh/harness-* Rust tools.
+//! Shared types for the @avifen/harness-* Rust tools.
 //!
-//! Mirrors the TypeScript `@agent-sh/harness-core` package so tool ports
+//! Mirrors the TypeScript `@avifen/harness-core` package so tool ports
 //! can conform to the same cross-language design spec. The public API
 //! here is the Rust-side contract: [`ToolError`] + [`ToolErrorCode`] for
 //! structured failures, [`PermissionPolicy`] for the fence shape,

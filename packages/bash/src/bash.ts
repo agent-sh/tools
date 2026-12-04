@@ -1,5 +1,5 @@
 import path from "node:path";
-import { toolError, type ToolError } from "@agent-sh/harness-core";
+import { toolError, type ToolError } from "@avifen/harness-core";
 import {
   BACKGROUND_MAX_JOBS,
   DEFAULT_INACTIVITY_TIMEOUT_MS,

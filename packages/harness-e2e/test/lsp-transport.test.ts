@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { expect, it } from "vitest";
-import { createSpawnLspClient } from "@agent-sh/harness-lsp";
+import { createSpawnLspClient } from "@avifen/harness-lsp";
 
 it("initializes a real language-server process, queries hover and shuts down", async () => {
   const root = mkdtempSync(path.join(tmpdir(), "lsp-transport-"));

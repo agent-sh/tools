@@ -619,7 +619,7 @@ export async function runBash(input: v.InferOutput<typeof bashInputSchema>, ctx:
 ### Example 2: Permission hook helper (pattern-based)
 
 ```ts
-import { createBashPermissionPolicy } from '@agent-sh/harness-bash'
+import { createBashPermissionPolicy } from '@avifen/harness-bash'
 
 const hook = createBashPermissionPolicy({
   allow: [
@@ -733,7 +733,7 @@ runE2E({
 12. **Document what the tool is NOT.** No persistence (env). No interactive. No background (in v1). No language selection.
 13. **Test with a `bash-decoy` adversarial prompt.** The classic failure: model uses Bash `cat` / `grep` when Read / Grep would be the right tool. (Testing harness tools guide §3.)
 14. **Defer background-job tooling to v2.** When you ship it, the shape should be: `background: true` on `Bash`, plus paired `BashOutput` and `KillBash` tools keyed by an opaque job ID (not raw PID, for security). Follow Gemini CLI's PID-registry design for session scoping.
-15. **Defer OS-sandbox adapters to separate packages.** `@agent-sh/harness-sandbox-docker`, `@agent-sh/harness-sandbox-firejail`, `@agent-sh/harness-sandbox-e2b`. Core stays tiny.
+15. **Defer OS-sandbox adapters to separate packages.** `@avifen/harness-sandbox-docker`, `@avifen/harness-sandbox-firejail`, `@avifen/harness-sandbox-e2b`. Core stays tiny.
 16. **For every tool-shape decision, cross-reference the matrix.** If no harness has shipped it, there's a reason. If only one has, figure out why the others didn't.
 17. **For every e2e test, include the six categories from `testing-harness-tools.md`** (golden, ambiguous, adversarial-Bash-decoy, multi-turn-recovery, pagination/output-cap, schema-edge). The exec tool has more failure modes than any other — test the failure modes explicitly.
 

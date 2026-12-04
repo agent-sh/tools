@@ -1,4 +1,4 @@
-//! Glob tool — Rust port of `@agent-sh/harness-glob`.
+//! Glob tool — Rust port of `@avifen/harness-glob`.
 //!
 //! Conforms to `agent-knowledge/design/glob.md` (language-neutral spec).
 //! Same two-stage pipeline as the TS version: `ignore` walker for

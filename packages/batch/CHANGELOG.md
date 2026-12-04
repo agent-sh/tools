@@ -1,4 +1,4 @@
-# @agent-sh/harness-batch
+# @avifen/harness-batch
 
 ## 0.1.3
 

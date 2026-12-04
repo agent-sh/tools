@@ -27,7 +27,7 @@
 - **The OpenAI Agents SDK has shipped a first-class `ApplyPatchTool`** with an `ApplyPatchEditor` protocol (create/update/delete/move operations) and a built-in approval callback. This is the cleanest "V4A as library primitive" implementation in any major framework and is the right reference point for a TypeScript Write tool spec.
 - **MCP's official filesystem server is the de facto `write_file` + `edit_file` interop contract**. `edit_file` takes `{edits: [{oldText, newText}], dryRun}`, applies edits sequentially in memory, fails the whole operation if any match fails, and writes via atomic rename. Any harness that exposes file writes as MCP tools will be compared to this baseline.
 - **"Claw" is not a publicly documented Nous Research framework.** Nous's shipping tool-use stack is `Hermes-Function-Calling` (ChatML + `<tool_call>` XML wrapping a JSON function call) and `hermes-agent` (a provider-agnostic agent harness with a ~40-tool set). Treat "Claw" as a label for Hermes-style XML-wrapped function calling unless the user provides a specific artifact link.
-- **For our `@agent-sh/harness-*` Write spec, the load-bearing design choices** are: inherit V4A via `ApplyPatchTool`-style protocol, add an explicit read-ledger (sha + mtime) for stale-read detection, make repair-loop structured (the tool returns the closest fuzzy match on failure), and make multi-file atomicity opt-in through a `begin_edit` / `commit_edit` transactional wrapper — because no upstream system solves it and autonomous agents have no human to recover from half-applied refactors.
+- **For our `@avifen/harness-*` Write spec, the load-bearing design choices** are: inherit V4A via `ApplyPatchTool`-style protocol, add an explicit read-ledger (sha + mtime) for stale-read detection, make repair-loop structured (the tool returns the closest fuzzy match on failure), and make multi-file atomicity opt-in through a `begin_edit` / `commit_edit` transactional wrapper — because no upstream system solves it and autonomous agents have no human to recover from half-applied refactors.
 
 ---
 
@@ -201,7 +201,7 @@ Observations from this table:
 - **Repair loops are not uniform.** The two good examples are (a) Agentless's explicit resampling strategy and (b) SWE-agent's lint-gate-with-preserved-original. Everyone else returns an error and hopes the model re-plans.
 - **`apply_patch` V4A is the cleanest cross-file primitive.** It's the only format that carries multiple files in a single payload with rename semantics built in. It's why OpenAI Agents SDK shipping `ApplyPatchTool` matters beyond Codex.
 
-### 9. Design implications for the `@agent-sh/harness-*` Write spec
+### 9. Design implications for the `@avifen/harness-*` Write spec
 
 The following are load-bearing recommendations synthesized from the comparison:
 

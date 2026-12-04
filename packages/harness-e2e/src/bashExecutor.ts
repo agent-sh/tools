@@ -5,9 +5,9 @@ import {
   bashToolDefinition,
   bashOutputToolDefinition,
   bashKillToolDefinition,
-} from "@agent-sh/harness-bash";
-import type { BashSessionConfig } from "@agent-sh/harness-bash";
-import { formatToolError } from "@agent-sh/harness-core";
+} from "@avifen/harness-bash";
+import type { BashSessionConfig } from "@avifen/harness-bash";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

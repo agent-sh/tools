@@ -9,7 +9,7 @@ import {
   withFileLock,
   type ReadOperations,
   type ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import { isBinary, isImageMime, isPdfMime } from "./binary.js";
 import {
   BINARY_SAMPLE_BYTES,

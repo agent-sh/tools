@@ -1,5 +1,5 @@
 {
-  "name": "@agent-sh/harness-read",
+  "name": "@avifen/harness-read",
   "version": "0.9.2",
   "description": "Read tool for AI agent harnesses — safe, bounded, line-numbered file reading with pluggable I/O, permissions, ledger, and cache",
   "keywords": [
@@ -51,7 +51,7 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "@agent-sh/harness-core": "workspace:*",
+    "@avifen/harness-core": "workspace:*",
     "valibot": "^1.5.0"
   },
   "devDependencies": {

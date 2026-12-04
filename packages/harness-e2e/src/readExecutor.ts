@@ -1,6 +1,6 @@
-import { read, readToolDefinition } from "@agent-sh/harness-read";
-import type { ReadSessionConfig } from "@agent-sh/harness-read";
-import { formatToolError } from "@agent-sh/harness-core";
+import { read, readToolDefinition } from "@avifen/harness-read";
+import type { ReadSessionConfig } from "@avifen/harness-read";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

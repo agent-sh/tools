@@ -6,7 +6,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ["@agent-sh/harness-core", "tinyglobby"],
+  external: ["@avifen/harness-core", "tinyglobby"],
   treeshake: true,
   splitting: false,
 });

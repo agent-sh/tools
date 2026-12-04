@@ -7,12 +7,12 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
 import type {
   LspManifest,
   LspSessionConfig,
-} from "@agent-sh/harness-lsp";
-import { createSpawnLspClient } from "@agent-sh/harness-lsp";
+} from "@avifen/harness-lsp";
+import { createSpawnLspClient } from "@avifen/harness-lsp";
 import {
   bedrockAvailable,
   loadDotEnv,
@@ -208,7 +208,7 @@ async function warmupLsp(
       await exec.execute({ operation: "documentSymbol", path: p });
     }
   } else {
-    const { lsp } = await import("@agent-sh/harness-lsp");
+    const { lsp } = await import("@avifen/harness-lsp");
     for (const p of filePaths) {
       await lsp({ operation: "documentSymbol", path: p }, session);
     }

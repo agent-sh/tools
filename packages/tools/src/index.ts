@@ -1,15 +1,15 @@
-export * from "@agent-sh/harness-core";
-export * from "@agent-sh/harness-read";
-export * from "@agent-sh/harness-write";
-export * from "@agent-sh/harness-grep";
-export * from "@agent-sh/harness-glob";
-export * from "@agent-sh/harness-bash";
-export * from "@agent-sh/harness-batch";
-export * from "@agent-sh/harness-webfetch";
+export * from "@avifen/harness-core";
+export * from "@avifen/harness-read";
+export * from "@avifen/harness-write";
+export * from "@avifen/harness-grep";
+export * from "@avifen/harness-glob";
+export * from "@avifen/harness-bash";
+export * from "@avifen/harness-batch";
+export * from "@avifen/harness-webfetch";
 // websearch shares SSRF/engine/session helper names with webfetch (classifyHost,
 // createDefaultEngine, newSessionId, …). Re-export only its tool-unique surface
 // from the barrel to avoid `export *` name collisions; the full surface is
-// available via the "@agent-sh/harness-tools/websearch" subpath entry.
+// available via the "@avifen/harness-tools/websearch" subpath entry.
 export {
   websearch,
   WEBSEARCH_TOOL_NAME,
@@ -17,6 +17,6 @@ export {
   websearchToolDefinition,
   WebSearchParamsSchema,
   safeParseWebSearchParams,
-} from "@agent-sh/harness-websearch";
-export * from "@agent-sh/harness-lsp";
-export * from "@agent-sh/harness-skill";
+} from "@avifen/harness-websearch";
+export * from "@avifen/harness-lsp";
+export * from "@avifen/harness-skill";

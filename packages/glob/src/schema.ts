@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import type { GlobParams } from "./types.js";
 
 export const GlobParamsSchema = v.strictObject({

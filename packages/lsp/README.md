@@ -1,21 +1,23 @@
-# @agent-sh/harness-lsp
+# @avifen/harness-lsp
 
 Language-server operations (hover, definition, references, symbols, implementation) with 1-indexed positions and `server_starting` retry hints.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-lsp
+npm install @avifen/harness-lsp
 ```
+
+From the next npm release this package is `@avifen/harness-lsp`. `@agent-sh/harness-lsp` stays at its last published version, 0.10.0.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { lsp, createSpawnLspClient } from "@agent-sh/harness-lsp";
+import { lsp, createSpawnLspClient } from "@avifen/harness-lsp";
 
 const session = {
   cwd: process.cwd(),

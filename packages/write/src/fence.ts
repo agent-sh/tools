@@ -9,7 +9,7 @@ import {
   type ReadOperations,
   type ToolError,
   type WriteOperations,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import type { WriteSessionConfig } from "./types.js";
 
 export interface ResolvedSession {

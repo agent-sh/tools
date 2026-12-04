@@ -3,7 +3,7 @@
   "slug": "lsp-tool-design-across-harnesses",
   "generated": "2026-04-20T00:00:00Z",
   "depth": "medium",
-  "purpose": "Design-space deep dive for building an LSP primitive for the @agent-sh/harness-* TypeScript library, targeting autonomous agents. Cross-harness comparison across 12 dimensions; adapter-interface recommendation; per-dimension trade-off analysis.",
+  "purpose": "Design-space deep dive for building an LSP primitive for the @avifen/harness-* TypeScript library, targeting autonomous agents. Cross-harness comparison across 12 dimensions; adapter-interface recommendation; per-dimension trade-off analysis.",
   "totalSources": 22,
   "sources": [
     {
@@ -268,7 +268,7 @@
         "Seven official reference servers: Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking, Time.",
         "None of them is LSP or code-intelligence related — a clear ecosystem gap.",
         "Users compose their own: community-authored mcp-language-server, lsp-mcp, Serena are all third-party.",
-        "Distribution opportunity: ship `@agent-sh/harness-lsp` as both a native TS library and an MCP server for wider reach."
+        "Distribution opportunity: ship `@avifen/harness-lsp` as both a native TS library and an MCP server for wider reach."
       ]
     },
     {

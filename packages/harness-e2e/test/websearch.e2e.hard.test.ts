@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import type { WebSearchSessionConfig } from "@agent-sh/harness-websearch";
+import type { WebSearchSessionConfig } from "@avifen/harness-websearch";
 import {
   bedrockAvailable,
   loadDotEnv,

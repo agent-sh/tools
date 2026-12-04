@@ -1,7 +1,7 @@
 import { mkdtempSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
 import type { BashSessionConfig } from "../src/types.js";
 
 export function makeTempDir(prefix = "bash-test-"): string {

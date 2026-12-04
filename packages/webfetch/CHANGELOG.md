@@ -1,4 +1,4 @@
-# @agent-sh/harness-webfetch
+# @avifen/harness-webfetch
 
 ## 0.9.2
 

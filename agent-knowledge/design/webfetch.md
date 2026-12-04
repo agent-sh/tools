@@ -1,7 +1,7 @@
 # WebFetch Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-21
-**Implementations**: TypeScript (`@agent-sh/harness-webfetch`), Rust (pending)
+**Implementations**: TypeScript (`@avifen/harness-webfetch`), Rust (pending)
 **Scope**: Language-neutral contract. Implementation files (`packages/webfetch/` for TS, `crates/webfetch/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.

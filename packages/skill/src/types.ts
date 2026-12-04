@@ -1,4 +1,4 @@
-import type { PermissionPolicy, ToolError } from "@agent-sh/harness-core";
+import type { PermissionPolicy, ToolError } from "@avifen/harness-core";
 
 /**
  * Session permission policy plus the autonomous escape hatch for tests.

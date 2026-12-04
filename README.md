@@ -2,7 +2,7 @@
 
 **Agent tools built for how LLMs actually call tools:** `read`, `write`/`edit`, `grep`, `glob`, `bash`, `webfetch`, `websearch`, `lsp`, `skill` and `batch`. Each ships as its own npm package and as a Rust crate with matching behavior.
 
-[![npm](https://img.shields.io/npm/v/@agent-sh/harness-tools?label=%40agent-sh%2Fharness-tools)](https://www.npmjs.com/package/@agent-sh/harness-tools)
+[![npm](https://img.shields.io/npm/v/@avifen/harness-tools?label=%40avifen%2Fharness-tools)](https://www.npmjs.com/package/@avifen/harness-tools)
 [![crates.io](https://img.shields.io/crates/v/harness-tools?label=harness-tools)](https://crates.io/crates/harness-tools)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -34,43 +34,45 @@ src/permissions.ts
 
 | Tool | npm | What it does |
 |---|---|---|
-| read | [`@agent-sh/harness-read`](./packages/read) | Bounded, line-numbered file reads with pagination, directory listing, image/PDF attachments, binary refusal, and a "did you mean" `NOT_FOUND`. |
-| write | [`@agent-sh/harness-write`](./packages/write) | Atomic `write`, targeted `edit` and `multi_edit`. A read-before-edit ledger blocks blind overwrites; `OLD_STRING_NOT_UNIQUE` lists every match. |
-| grep | [`@agent-sh/harness-grep`](./packages/grep) | ripgrep-backed content search with structured output modes, pagination, and regex hints on `INVALID_REGEX`. |
-| glob | [`@agent-sh/harness-glob`](./packages/glob) | Filename search that respects ignore files, sorted by modification time, fenced to the workspace. |
-| bash | [`@agent-sh/harness-bash`](./packages/bash) | Shell with a persistent working directory, inactivity and wall-clock timeouts, head+tail spill-to-file for huge output, and background jobs (`bash_output`, `bash_kill`). |
-| batch | [`@agent-sh/harness-batch`](./packages/batch) | Run one command across many directories (glob, subdirectories or an explicit list). |
-| webfetch | [`@agent-sh/harness-webfetch`](./packages/webfetch) | HTTP GET/POST with SSRF defense, readability + markdown extraction, redirect-chain reporting, size caps and a per-session cache. |
-| websearch | [`@agent-sh/harness-websearch`](./packages/websearch) | Web search with **no API key and no setup** (Exa → Parallel → Mojeek → Marginalia → Wikipedia), optionally Brave, Tavily or self-hosted SearXNG. When one engine comes up short, results from several are merged and ranked. |
-| lsp | [`@agent-sh/harness-lsp`](./packages/lsp) | Language-server hover, definition, references, implementation and symbols, with 1-indexed positions and retry hints while the server starts. |
-| skill | [`@agent-sh/harness-skill`](./packages/skill) | [Agent Skills](https://agentskills.io) `SKILL.md` activation with progressive disclosure and trust-gated project skills. |
-| web-mcp | [`@agent-sh/harness-web-mcp`](./packages/web-mcp) | MCP server exposing `websearch` and `webfetch` to Claude Code, Codex and any MCP client. |
-| core | [`@agent-sh/harness-core`](./packages/core) | Shared result types, errors, permission policy, read ledger and adapters. Every tool builds on it. |
-| **all** | [`@agent-sh/harness-tools`](./packages/tools) | Everything above under one import, plus a [pi](https://github.com/earendil-works/pi) coding-agent extension. |
+| read | [`@avifen/harness-read`](./packages/read) | Bounded, line-numbered file reads with pagination, directory listing, image/PDF attachments, binary refusal, and a "did you mean" `NOT_FOUND`. |
+| write | [`@avifen/harness-write`](./packages/write) | Atomic `write`, targeted `edit` and `multi_edit`. A read-before-edit ledger blocks blind overwrites; `OLD_STRING_NOT_UNIQUE` lists every match. |
+| grep | [`@avifen/harness-grep`](./packages/grep) | ripgrep-backed content search with structured output modes, pagination, and regex hints on `INVALID_REGEX`. |
+| glob | [`@avifen/harness-glob`](./packages/glob) | Filename search that respects ignore files, sorted by modification time, fenced to the workspace. |
+| bash | [`@avifen/harness-bash`](./packages/bash) | Shell with a persistent working directory, inactivity and wall-clock timeouts, head+tail spill-to-file for huge output, and background jobs (`bash_output`, `bash_kill`). |
+| batch | [`@avifen/harness-batch`](./packages/batch) | Run one command across many directories (glob, subdirectories or an explicit list). |
+| webfetch | [`@avifen/harness-webfetch`](./packages/webfetch) | HTTP GET/POST with SSRF defense, readability + markdown extraction, redirect-chain reporting, size caps and a per-session cache. |
+| websearch | [`@avifen/harness-websearch`](./packages/websearch) | Web search with **no API key and no setup** (Exa → Parallel → Mojeek → Marginalia → Wikipedia), optionally Brave, Tavily or self-hosted SearXNG. When one engine comes up short, results from several are merged and ranked. |
+| lsp | [`@avifen/harness-lsp`](./packages/lsp) | Language-server hover, definition, references, implementation and symbols, with 1-indexed positions and retry hints while the server starts. |
+| skill | [`@avifen/harness-skill`](./packages/skill) | [Agent Skills](https://agentskills.io) `SKILL.md` activation with progressive disclosure and trust-gated project skills. |
+| web-mcp | [`@avifen/harness-web-mcp`](./packages/web-mcp) | MCP server exposing `websearch` and `webfetch` to Claude Code, Codex and any MCP client. |
+| core | [`@avifen/harness-core`](./packages/core) | Shared result types, errors, permission policy, read ledger and adapters. Every tool builds on it. |
+| **all** | [`@avifen/harness-tools`](./packages/tools) | Everything above under one import, plus a [pi](https://github.com/earendil-works/pi) coding-agent extension. |
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-tools        # everything
-npm install @agent-sh/harness-websearch    # or just the tools you need
+npm install @avifen/harness-tools        # everything
+npm install @avifen/harness-websearch    # or just the tools you need
 ```
 
-Node.js ≥ 20 for the single-tool packages. `@agent-sh/harness-tools`, `@agent-sh/harness-webfetch` and `@agent-sh/harness-web-mcp` need Node 22.22.2+, 24.15.0+ or 26+. ESM and CommonJS builds, with TypeScript types.
+From the next npm release these packages are `@avifen/harness-*`, the MCP server below included. The `@agent-sh/harness-*` names stay at their last published versions.
+
+Node.js ≥ 20 for the single-tool packages. `@avifen/harness-tools`, `@avifen/harness-webfetch` and `@avifen/harness-web-mcp` need Node 22.22.2+, 24.15.0+ or 26+. ESM and CommonJS builds, with TypeScript types.
 
 ## Web search and fetch in Claude Code and Codex
 
-The fastest way to use these tools needs no code. [`@agent-sh/harness-web-mcp`](./packages/web-mcp) serves `websearch` and `webfetch` over MCP, and search works with no API key.
+The fastest way to use these tools needs no code. [`@avifen/harness-web-mcp`](./packages/web-mcp) serves `websearch` and `webfetch` over MCP, and search works with no API key.
 
 **Claude Code**
 
 ```sh
-claude mcp add -s user harness-web -- npx -y @agent-sh/harness-web-mcp
+claude mcp add -s user harness-web -- npx -y @avifen/harness-web-mcp
 ```
 
 **Codex**
 
 ```sh
-codex mcp add harness-web -- npx -y @agent-sh/harness-web-mcp
+codex mcp add harness-web -- npx -y @avifen/harness-web-mcp
 ```
 
 Restart the agent (in Claude Code, `/mcp` reconnects) and ask it to search the web. The tools appear as `mcp__harness-web__websearch` / `mcp__harness-web__webfetch` in Claude Code and under `harness-web` in Codex.
@@ -78,8 +80,8 @@ Restart the agent (in Claude Code, `/mcp` reconnects) and ask it to search the w
 Optional upgrades are environment variables passed at registration, for example a free Brave key for broader search:
 
 ```sh
-claude mcp add -s user harness-web -e BRAVE_API_KEY=... -- npx -y @agent-sh/harness-web-mcp
-codex mcp add harness-web --env BRAVE_API_KEY=... -- npx -y @agent-sh/harness-web-mcp
+claude mcp add -s user harness-web -e BRAVE_API_KEY=... -- npx -y @avifen/harness-web-mcp
+codex mcp add harness-web --env BRAVE_API_KEY=... -- npx -y @avifen/harness-web-mcp
 ```
 
 | Variable | Effect |
@@ -100,7 +102,7 @@ import {
   read, grep, websearch,
   readToolDefinition, grepToolDefinition, websearchToolDefinition,
   DEFAULT_SENSITIVE_PATTERNS,
-} from "@agent-sh/harness-tools";
+} from "@avifen/harness-tools";
 
 const cwd = process.cwd();
 const session = {
@@ -165,9 +167,9 @@ cargo add harness-tools
 ```text
 tools/
 ├─ packages/              TypeScript packages, one per tool (npm)
-│  ├─ core/               @agent-sh/harness-core
-│  ├─ read/ … skill/      @agent-sh/harness-<tool>
-│  ├─ tools/              @agent-sh/harness-tools (umbrella + pi extension)
+│  ├─ core/               @avifen/harness-core
+│  ├─ read/ … skill/      @avifen/harness-<tool>
+│  ├─ tools/              @avifen/harness-tools (umbrella + pi extension)
 │  └─ harness-e2e/        private: real-LLM tool-call test harness
 ├─ crates/                Rust ports, one crate per tool (crates.io)
 └─ agent-knowledge/

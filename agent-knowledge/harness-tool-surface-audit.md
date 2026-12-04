@@ -3,7 +3,7 @@
 **Generated**: 2026-04-20
 **Sources**: 22 resources analyzed
 **Depth**: medium
-**Scope**: For every major agent harness and tool library, what tools are exposed to the model. Used to decide the next tool for the `@agent-sh/harness-*` library.
+**Scope**: For every major agent harness and tool library, what tools are exposed to the model. Used to decide the next tool for the `@avifen/harness-*` library.
 
 ## What this guide is (and isn't)
 
@@ -228,7 +228,7 @@ These are "rename-only" divergences — the schema is the same across harnesses,
 | Finish task | (end_turn) vs. `attempt_completion` (Cline, Roo), `finish` (OpenHands), `submit` (SWE-agent), `complete-task` (Gemini CLI) |
 | Spawn subagent | `Agent` (CC), `new_task` (Cline, Roo), `Agent.as_tool()` (OAISDK), `AgentDelegateAction` (OpenHands), `codex_tool` (Codex) |
 
-**Takeaway for `@agent-sh/harness-*` naming**: the conservative choice is **Claude Code naming** (`Read`, `Write`, `Edit`, `Glob`, `Grep`, `Bash`). The model has the richest training signal on these names. The second-tier choice is MCP-filesystem naming (`read_text_file`, `write_file`, `edit_file`, `search_files`, `list_directory`), which is what OpenAI-family models likely see more of at training time but has weaker per-harness exposure.
+**Takeaway for `@avifen/harness-*` naming**: the conservative choice is **Claude Code naming** (`Read`, `Write`, `Edit`, `Glob`, `Grep`, `Bash`). The model has the richest training signal on these names. The second-tier choice is MCP-filesystem naming (`read_text_file`, `write_file`, `edit_file`, `search_files`, `list_directory`), which is what OpenAI-family models likely see more of at training time but has weaker per-harness exposure.
 
 ### Which tools exist but with very different shapes?
 
@@ -268,7 +268,7 @@ The recurring theme: **the more sophisticated harnesses (Claude Code, Codex-via-
 
 ### Gaps — capabilities users want but no harness ships well
 
-1. **Atomic multi-file edit with rollback as a tool** — everyone either iterates `Edit` / `replace_in_file` (no atomicity) or uses `apply_patch` (atomic parse, not atomic semantic rollback). The `@agent-sh/harness-*` memory explicitly flags this as out-of-scope for Write and deferred to "git-as-transaction at the harness layer." No harness has solved this cleanly; OpenCode's `multiedit` is the closest.
+1. **Atomic multi-file edit with rollback as a tool** — everyone either iterates `Edit` / `replace_in_file` (no atomicity) or uses `apply_patch` (atomic parse, not atomic semantic rollback). The `@avifen/harness-*` memory explicitly flags this as out-of-scope for Write and deferred to "git-as-transaction at the harness layer." No harness has solved this cleanly; OpenCode's `multiedit` is the closest.
 2. **Stale-read detection at tool level** — Claude Code, MCP-FS, and Cline all rely on soft contracts ("Edit requires a prior Read") without providing a `STALE_READ` / `NOT_READ_THIS_SESSION` error shape for the model to recover from. Our existing guides (`agent-write-across-ecosystems.md`) cover this in detail; no mainstream harness has shipped a production-quality version yet.
 3. **Read-only LSP tool that surfaces types/refs without a running server per-workspace** — Claude Code's `LSP` is the only serious attempt, and it needs a plugin per language. For a TypeScript-first harness, a light-weight LSP-querying tool (even just "find the definition of symbol X in file Y") is a genuine gap.
 4. **Glob that respects ignore files AND returns richness (mtime, size)** — most `Glob` implementations (Claude Code, OpenCode, Gemini) return only paths. MCP-FS has `list_directory_with_sizes` which is adjacent but not quite the same. An ignore-aware-plus-mtime Glob would be a real step forward.
@@ -278,7 +278,7 @@ The recurring theme: **the more sophisticated harnesses (Claude Code, Codex-via-
 8. **Permission-aware tool registry exposed to the model** — the model can't ask "what tools am I actually allowed to use right now?" in most harnesses (CC exposes it via asking the model to introspect, but there's no dedicated tool). A `ListMyTools` tool would be trivial and high-leverage.
 9. **Per-tool token-budget hints** — no tool self-describes its cost in tokens. Agents waste context calling cheap tools 100 times or calling expensive tools once when a cheaper alternative exists. This is arguably a system-level fix, not a tool-level one.
 
-## Prioritized recommendation for `@agent-sh/harness-*`
+## Prioritized recommendation for `@avifen/harness-*`
 
 We ship Read, Write, Edit, MultiEdit (debatable per `feedback_write_atomicity.md`), Grep, Glob. Recommendation order, highest priority first:
 
@@ -343,7 +343,7 @@ There is no code example for this guide — it's a landscape audit, not a how-to
 | Double-counting capabilities that live in different columns | `Read` in Claude Code, `read_file` in Cline, and `read_text_file` in MCP-FS are the same capability but three rows in a naive matrix. | Use "capability" as the row key, as we do here, and list the per-harness name as the cell value. |
 | Forgetting that Aider doesn't ship tools at all | Aider's whole thesis is "don't use function calling." It's in the matrix for completeness but it's not a source-of-truth for tool design. | When citing Aider, say "Aider's edit format is the pattern to learn from, not Aider's tool surface." |
 
-## Best practices for the `@agent-sh/harness-*` build order
+## Best practices for the `@avifen/harness-*` build order
 
 Synthesized from the 22 sources plus our internal design decisions in `CLAUDE.md` and `agent-knowledge/design/*.md`:
 
@@ -354,7 +354,7 @@ Synthesized from the 22 sources plus our internal design decisions in `CLAUDE.md
 5. **Watch the Monitor / Cron / LSP / Worktree quadrant for 2026-2027 expansion.** Claude Code is expanding faster than anyone else; new universal tools in the next 12 months will almost certainly appear there first.
 6. **Ignore Aider as a tool-surface reference and cite it only for edit-format inspiration.** It is structurally not a function-calling harness.
 7. **Treat the SWE-agent ACI design as the prior art for state-carrying tools** (file viewer pagination, line-range edit). If we ever need a stateful file navigator, SWE-agent's `open`/`goto`/`scroll_up`/`scroll_down` is the reference.
-8. **Use MCP as a distribution channel, not a design substitute.** If we want our Bash tool reachable from Claude Code users who run our MCP server, that's fine — but don't design the tool *as* MCP; design it as a native `@agent-sh/harness-*` tool first.
+8. **Use MCP as a distribution channel, not a design substitute.** If we want our Bash tool reachable from Claude Code users who run our MCP server, that's fine — but don't design the tool *as* MCP; design it as a native `@avifen/harness-*` tool first.
 
 ## Further reading
 

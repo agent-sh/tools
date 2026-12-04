@@ -1,12 +1,12 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import path from "node:path";
-import { formatToolError, type ToolError } from "@agent-sh/harness-core";
-import type { BashSessionConfig } from "@agent-sh/harness-bash";
+import { formatToolError, type ToolError } from "@avifen/harness-core";
+import type { BashSessionConfig } from "@avifen/harness-bash";
 import {
   bashToolDefinition,
   bashOutputToolDefinition,
   bashKillToolDefinition,
-} from "@agent-sh/harness-bash";
+} from "@avifen/harness-bash";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

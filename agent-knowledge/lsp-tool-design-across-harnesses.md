@@ -3,7 +3,7 @@
 **Generated**: 2026-04-20
 **Sources**: 22 resources analyzed
 **Depth**: medium
-**Scope**: The design space of the LSP / code-intelligence tool across every major harness, library, and MCP server that has attempted one. Not a ship-list (see `harness-tool-surface-audit.md` §"LSP / code intelligence"). This guide is the **design-choice deep dive**: for each harness, what choice was made on each of twelve dimensions, what the trade-off was, and what it implies for a TypeScript tool library (`@agent-sh/harness-*`) targeting **autonomous** agents.
+**Scope**: The design space of the LSP / code-intelligence tool across every major harness, library, and MCP server that has attempted one. Not a ship-list (see `harness-tool-surface-audit.md` §"LSP / code intelligence"). This guide is the **design-choice deep dive**: for each harness, what choice was made on each of twelve dimensions, what the trade-off was, and what it implies for a TypeScript tool library (`@avifen/harness-*`) targeting **autonomous** agents.
 
 ## What this guide is (and isn't)
 
@@ -422,7 +422,7 @@ Compressed; cells are design choices, not capability-presence.
 4. **Raw LSP JSON output is a trap.** OpenCode returns it — and the model has to re-resolve URIs, re-read files, parse Hover.contents (which has three legal shapes), and reconstruct context. mcp-language-server's inline-the-source approach is better. Flattened `path:line:text` is best for references.
 5. **Diagnostics-as-a-tool is a category error.** The Claude Code pattern — diagnostics flow out-of-band after every Edit, not in response to a model request — is the right autonomous pattern. Models that call a `diagnostics` tool themselves under-invoke it; models that get diagnostics appended after every Edit always see them.
 6. **Nobody has shipped a `rename` tool that the autonomous community uses.** Rename is on every "nice-to-have" list; rare in actual shipped autonomous tools. Our gap-audit explicitly calls this out as an ecosystem gap (`harness-tool-surface-audit.md`). The ledger interaction is the blocker.
-7. **Two schools of server discovery**: "user installs binary + plugin manifest" (Claude Code) and "library auto-installs" (OpenCode). Claude Code's boundary is cleaner for a library consumer; OpenCode's is better for end-user DX at the cost of carrying a lot of installer logic. For `@agent-sh/harness-*`, the boundary-first approach wins.
+7. **Two schools of server discovery**: "user installs binary + plugin manifest" (Claude Code) and "library auto-installs" (OpenCode). Claude Code's boundary is cleaner for a library consumer; OpenCode's is better for end-user DX at the cost of carrying a lot of installer logic. For `@avifen/harness-*`, the boundary-first approach wins.
 
 ## Answers to the eight design questions
 
@@ -479,12 +479,12 @@ interface LspClient {
 }
 
 // Adapters ship as separate packages:
-// @agent-sh/harness-lsp-spawn — spawns LSP binaries, a la OpenCode
-// @agent-sh/harness-lsp-mcp   — proxies to an MCP LSP server (Serena, mcp-language-server)
-// @agent-sh/harness-lsp-multilspy — wraps multilspy (Python subprocess)
+// @avifen/harness-lsp-spawn — spawns LSP binaries, a la OpenCode
+// @avifen/harness-lsp-mcp   — proxies to an MCP LSP server (Serena, mcp-language-server)
+// @avifen/harness-lsp-multilspy — wraps multilspy (Python subprocess)
 ```
 
-Core ships the interface + a bundled Claude-Code-manifest-compatible default (`@agent-sh/harness-lsp-spawn`), parsing `.lsp.json` manifests to spawn user-installed binaries. Harnesses that want different server management swap the adapter.
+Core ships the interface + a bundled Claude-Code-manifest-compatible default (`@avifen/harness-lsp-spawn`), parsing `.lsp.json` manifests to spawn user-installed binaries. Harnesses that want different server management swap the adapter.
 
 ### D. Read-only vs mutating operations
 
@@ -557,7 +557,7 @@ Same pattern as Bash (`SandboxAdapter`) and WebFetch (pluggable engine):
 
 ```ts
 // The tool package
-package: @agent-sh/harness-lsp
+package: @avifen/harness-lsp
 exports:
   - the `LSP` tool with valibot schema and result discriminated union
   - the `LspClient` interface
@@ -567,9 +567,9 @@ exports:
 
 The adapter packages (separate packages, same org):
 
-- `@agent-sh/harness-lsp-spawn` — the default. Takes a manifest → spawns `typescript-language-server`, `gopls`, etc. Uses `vscode-jsonrpc` (the non-editor-coupled part of `vscode-languageserver-node`) as the JSON-RPC transport.
-- `@agent-sh/harness-lsp-mcp` — proxies to an external MCP LSP server (Serena, mcp-language-server). Users who already run an MCP client pick this.
-- `@agent-sh/harness-lsp-stub` — for tests; in-memory fake returning canned responses.
+- `@avifen/harness-lsp-spawn` — the default. Takes a manifest → spawns `typescript-language-server`, `gopls`, etc. Uses `vscode-jsonrpc` (the non-editor-coupled part of `vscode-languageserver-node`) as the JSON-RPC transport.
+- `@avifen/harness-lsp-mcp` — proxies to an external MCP LSP server (Serena, mcp-language-server). Users who already run an MCP client pick this.
+- `@avifen/harness-lsp-stub` — for tests; in-memory fake returning canned responses.
 
 The harness picks an adapter; the tool doesn't care. This is the same philosophy as "our Bash doesn't own the sandbox."
 
@@ -587,7 +587,7 @@ Rust-analyzer takes ~30s to index a medium project; tsserver ~5s; pyright ~2s. P
 Plugin-delivered manifests are the cleanest boundary:
 
 ```
-@agent-sh/harness-lsp-spawn reads:
+@avifen/harness-lsp-spawn reads:
   - Workspace-local: <workspace>/.claude-plugin/*/.lsp.json  (if any)
   - User-global:     ~/.config/agent-sh-harness/lsp/*.json
   - Package-bundled defaults: typescript, python, go, rust (but only as templates)
@@ -599,7 +599,7 @@ The library **does not auto-install LSP binaries**. The manifest says "run `type
 - We don't want to carry the matrix of per-platform installers (gem, go install, dotnet tool, GitHub releases, jar downloads). Each is an attack surface and an ongoing maintenance burden.
 - Users running in CI or sandboxed environments need deterministic builds; auto-download-on-demand is a build-reproducibility anti-pattern.
 
-Adapters that *want* auto-install (a future `@agent-sh/harness-lsp-autoinstall`) can add it as a separate package. Core stays thin.
+Adapters that *want* auto-install (a future `@avifen/harness-lsp-autoinstall`) can add it as a separate package. Core stays thin.
 
 ## Autonomous-agent specifics — what changes from HITL / IDE context
 
@@ -796,7 +796,7 @@ type LspResult =
 ### Advanced Pattern — the `LspClient` adapter interface
 
 ```ts
-// Shipped in @agent-sh/harness-lsp (the tool package)
+// Shipped in @avifen/harness-lsp (the tool package)
 export interface LspClient {
   hasClient(filePath: string): Promise<boolean>
   openFile(filePath: string): Promise<void>
@@ -812,14 +812,14 @@ export interface LspClient {
 }
 
 // Default adapter: spawn LSP binaries per manifest
-// In @agent-sh/harness-lsp-spawn
+// In @avifen/harness-lsp-spawn
 export function createSpawnAdapter(config: {
   manifests: Record<string /* language */, LspManifest>
   workspaceRoot: string
 }): LspClient { /* uses vscode-jsonrpc for transport */ }
 
 // MCP adapter: proxy to an external MCP LSP server
-// In @agent-sh/harness-lsp-mcp
+// In @avifen/harness-lsp-mcp
 export function createMcpAdapter(config: {
   serverUrl: string  // or command
 }): LspClient { /* talks to Serena, mcp-language-server, etc. */ }
@@ -906,7 +906,7 @@ export const diagnosticsHook: PostToolUseHook = async (ctx, result) => {
 | [OpenAI Agents SDK tools](https://openai.github.io/openai-agents-python/tools/) | Official docs | No LSP tool ships; HostedMCPTool is the escape hatch. Validates the "ship as MCP too" plan. |
 | [Armin Ronacher on agentic coding tools](https://lucumr.pocoo.org/2025/6/12/agentic-coding/) | Blog post | Practitioner commentary on verification tools and agent-tool design; does not specifically discuss LSP but informs our permission/error philosophy. |
 | [MCP Reference Servers list](https://modelcontextprotocol.io/examples) | Official docs | Confirms: no official MCP LSP / code-intelligence reference server. This is our distribution opportunity. |
-| [@agent-sh/harness-tools CLAUDE.md](./CLAUDE.md) | Internal spec | The prime-directive doc on treating LLM tools as a distributed system. Applies doubly to LSP because of cold-start and position-encoding surprises. |
+| [@avifen/harness-tools CLAUDE.md](./CLAUDE.md) | Internal spec | The prime-directive doc on treating LLM tools as a distributed system. Applies doubly to LSP because of cold-start and position-encoding surprises. |
 | [agent-knowledge/harness-tool-surface-audit.md — §LSP / code intelligence](./harness-tool-surface-audit.md) | Internal guide | Ship-list view: who has it, who doesn't. LSP tool is called out as the highest-leverage unshipped capability. |
 | [agent-knowledge/exec-tool-design-across-harnesses.md](./exec-tool-design-across-harnesses.md) | Internal guide | Same "design across harnesses" shape; adapter-interface pattern; hook-first default. Apply the same patterns here. |
 

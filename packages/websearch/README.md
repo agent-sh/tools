@@ -1,16 +1,16 @@
-# @agent-sh/harness-websearch
+# @avifen/harness-websearch
 
 Web search for AI agent harnesses — **works with no API key and no setup**. With nothing configured it queries a bundled keyless fallback chain (Exa → Parallel → Mojeek → Marginalia → Wikipedia) and merges results across the chain until `count` is met. Exa and Parallel run their own web indexes and are reached through their official keyless MCP endpoints. Optionally upgrade to Brave/Tavily (API key) or a self-hosted SearXNG for higher coverage — same tool, same output. Tool-layer SSRF defense, declarative provider-neutral query controls, a result-count cap, engine provenance, and a discriminated result surface.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface. WebSearch finds URLs; [`webfetch`](../webfetch) reads them. They compose.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface. WebSearch finds URLs; [`webfetch`](../webfetch) reads them. They compose.
 
 ## Use from Claude Code or Codex (no code)
 
-[`@agent-sh/harness-web-mcp`](https://www.npmjs.com/package/@agent-sh/harness-web-mcp) serves this tool (together with `webfetch`) over MCP:
+[`@avifen/harness-web-mcp`](https://www.npmjs.com/package/@avifen/harness-web-mcp) serves this tool (together with `webfetch`) over MCP:
 
 ```sh
-claude mcp add -s user harness-web -- npx -y @agent-sh/harness-web-mcp
-codex mcp add harness-web -- npx -y @agent-sh/harness-web-mcp
+claude mcp add -s user harness-web -- npx -y @avifen/harness-web-mcp
+codex mcp add harness-web -- npx -y @avifen/harness-web-mcp
 ```
 
 Search works with no API key. Add a Brave, Tavily or SearXNG backend with an env var, e.g. `-e BRAVE_API_KEY=...` (Claude Code) or `--env BRAVE_API_KEY=...` (Codex). See the [web-mcp README](https://github.com/agent-sh/tools/tree/main/packages/web-mcp#readme) for configuration and config-file setups.
@@ -18,8 +18,10 @@ Search works with no API key. Add a Brave, Tavily or SearXNG backend with an env
 ## Install
 
 ```sh
-npm install @agent-sh/harness-websearch
+npm install @avifen/harness-websearch
 ```
+
+From the next npm release this package is `@avifen/harness-websearch`. `@agent-sh/harness-websearch` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
@@ -28,7 +30,7 @@ Requires Node ≥ 20.
 Zero-config — keyless, just works:
 
 ```ts
-import { websearch } from "@agent-sh/harness-websearch";
+import { websearch } from "@avifen/harness-websearch";
 
 const session = {
   permissions: { roots: [], sensitivePatterns: [], unsafeAllowSearchWithoutHook: true },

@@ -1,7 +1,7 @@
 # WebSearch Tool — Cross-Language Design Spec
 
 **Status**: v3, 2026-09-26 (hosted AI-index engines Exa and Parallel lead the keyless chain; harness `engineOrder`). v2 (2026-06-14) made the keyless default self-contained; v1 was SearXNG-only.
-**Implementations**: TypeScript (`@agent-sh/harness-websearch` 0.8.0), Rust (`harness-websearch`)
+**Implementations**: TypeScript (`@avifen/harness-websearch` 0.8.0), Rust (`harness-websearch`)
 **Scope**: Language-neutral contract. Implementation files (`packages/websearch/` for TS, `crates/websearch/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.

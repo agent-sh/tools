@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import { MAX_COMMAND_LENGTH } from "./constants.js";
 import type { BashParams, BashOutputParams, BashKillParams } from "./types.js";
 

@@ -2,8 +2,8 @@ import { mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
-import type { ReadSessionConfig } from "@agent-sh/harness-read";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
+import type { ReadSessionConfig } from "@avifen/harness-read";
 import {
   type AgentTraceEvent,
   expectSequence,

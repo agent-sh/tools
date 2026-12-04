@@ -7,9 +7,9 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
-import type { BashSessionConfig } from "@agent-sh/harness-bash";
-import { createLocalBashExecutor } from "@agent-sh/harness-bash";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
+import type { BashSessionConfig } from "@avifen/harness-bash";
+import { createLocalBashExecutor } from "@avifen/harness-bash";
 import {
   bedrockAvailable,
   loadDotEnv,

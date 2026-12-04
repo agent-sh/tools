@@ -9,12 +9,12 @@ import {
   webfetchToolDefinition,
   makeSessionCache,
   type WebFetchSessionConfig,
-} from "@agent-sh/harness-webfetch";
+} from "@avifen/harness-webfetch";
 import {
   websearch,
   websearchToolDefinition,
   type WebSearchSessionConfig,
-} from "@agent-sh/harness-websearch";
+} from "@avifen/harness-websearch";
 
 export const SERVER_NAME = "harness-web";
 declare const __PACKAGE_VERSION__: string;

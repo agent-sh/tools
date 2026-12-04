@@ -25,7 +25,7 @@ import {
   readFileSync,
 } from "node:fs";
 import path from "node:path";
-import { ensurePrivateDirectory, replacePrivateFile } from "@agent-sh/harness-core";
+import { ensurePrivateDirectory, replacePrivateFile } from "@avifen/harness-core";
 
 export type VcrMode = "off" | "record" | "replay";
 

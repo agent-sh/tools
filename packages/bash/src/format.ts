@@ -1,4 +1,4 @@
-import { appendPrivateFile, writePrivateFile } from "@agent-sh/harness-core";
+import { appendPrivateFile, writePrivateFile } from "@avifen/harness-core";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { defaultBashDirectory } from "./directories.js";

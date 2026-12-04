@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { ReadOperations } from "@agent-sh/harness-core";
+import type { ReadOperations } from "@avifen/harness-core";
 import { FUZZY_SUGGESTION_LIMIT } from "./constants.js";
 
 /**

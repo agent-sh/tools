@@ -1,4 +1,4 @@
-//! Write/Edit/MultiEdit tool — Rust port of `@agent-sh/harness-write`.
+//! Write/Edit/MultiEdit tool — Rust port of `@avifen/harness-write`.
 //!
 //! Contract matches `agent-knowledge/design/write.md` and the TS
 //! package: atomic write via temp file + rename, read-before-edit

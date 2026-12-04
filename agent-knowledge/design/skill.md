@@ -1,7 +1,7 @@
 # Skill Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-22
-**Implementations**: TypeScript (`@agent-sh/harness-skill`, pending), Rust (`crates/skill`, pending)
+**Implementations**: TypeScript (`@avifen/harness-skill`, pending), Rust (`crates/skill`, pending)
 **Scope**: Language-neutral contract. Implementation files (`packages/skill/` for TS, `crates/skill/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.
@@ -19,7 +19,7 @@ Expose **authored skills** to an LLM as a structured tool. A skill is a folder �
 3. Enforce that skills are authored files, not runtime-generated prompts — you can commit them, diff them, review them.
 4. Interoperate with the rest of the tool surface: `allowed-tools`, scripts invoked via `bash`, references opened via `read`.
 
-Scope note: **v1 ships the authored-skill pattern only.** Runtime-learned skills (Voyager / Letta-style) are out of scope — they belong in a separate `@agent-sh/harness-skill-learner` adapter package if demand appears.
+Scope note: **v1 ships the authored-skill pattern only.** Runtime-learned skills (Voyager / Letta-style) are out of scope — they belong in a separate `@avifen/harness-skill-learner` adapter package if demand appears.
 
 Enforce at the tool layer every invariant the model cannot be trusted on:
 
@@ -459,9 +459,9 @@ Default: `FilesystemSkillRegistry(roots: string[])` — the §5 behavior.
 
 Adapters allow skills to come from non-filesystem sources:
 
-- `@agent-sh/harness-skill-git` — skills pulled from a git repo, versioned.
-- `@agent-sh/harness-skill-http` — skills served from an HTTP endpoint (enterprise skill library).
-- `@agent-sh/harness-skill-db` — skills stored in a database with audit logging.
+- `@avifen/harness-skill-git` — skills pulled from a git repo, versioned.
+- `@avifen/harness-skill-http` — skills served from an HTTP endpoint (enterprise skill library).
+- `@avifen/harness-skill-db` — skills stored in a database with audit logging.
 
 Core never depends on adapters. The `FilesystemSkillRegistry` is the only default.
 

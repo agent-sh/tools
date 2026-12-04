@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import type { ReadOperations } from "@agent-sh/harness-core";
+import type { ReadOperations } from "@avifen/harness-core";
 import { read } from "../src/read.js";
 import type { ReadSessionConfig } from "../src/types.js";
 

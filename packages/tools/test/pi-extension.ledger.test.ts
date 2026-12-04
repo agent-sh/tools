@@ -25,8 +25,8 @@ import type {
   ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
 import harnessToolsExtension from "../src/pi-extension.js";
-import { batchToolDefinition } from "@agent-sh/harness-batch";
-import { grepToolDefinition } from "@agent-sh/harness-grep";
+import { batchToolDefinition } from "@avifen/harness-batch";
+import { grepToolDefinition } from "@avifen/harness-grep";
 
 type AnyTool = ToolDefinition<any, any, any>;
 

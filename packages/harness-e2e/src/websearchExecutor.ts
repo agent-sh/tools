@@ -1,9 +1,9 @@
 import {
   websearch,
   websearchToolDefinition,
-} from "@agent-sh/harness-websearch";
-import type { WebSearchSessionConfig } from "@agent-sh/harness-websearch";
-import { formatToolError } from "@agent-sh/harness-core";
+} from "@avifen/harness-websearch";
+import type { WebSearchSessionConfig } from "@avifen/harness-websearch";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

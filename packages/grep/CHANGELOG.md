@@ -1,4 +1,4 @@
-# @agent-sh/harness-grep
+# @avifen/harness-grep
 
 ## 0.9.2
 

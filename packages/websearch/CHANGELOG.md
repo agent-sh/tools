@@ -1,4 +1,4 @@
-# @agent-sh/harness-websearch
+# @avifen/harness-websearch
 
 ## 0.9.2
 

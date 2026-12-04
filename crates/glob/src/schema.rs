@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashSet;
 
-/// Ported from `@agent-sh/harness-glob/src/schema.ts`. Serde's
+/// Ported from `@avifen/harness-glob/src/schema.ts`. Serde's
 /// `deny_unknown_fields` plus a pre-check for the known-alias table
 /// lets us return the same targeted hints the TS version ships.
 #[derive(Debug, Clone, Serialize, Deserialize)]

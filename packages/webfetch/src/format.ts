@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { ensurePrivateDirectory, writePrivateFile } from "@agent-sh/harness-core";
+import { ensurePrivateDirectory, writePrivateFile } from "@avifen/harness-core";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { FetchMetadata } from "./types.js";

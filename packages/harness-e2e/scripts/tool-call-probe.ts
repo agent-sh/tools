@@ -25,7 +25,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { DEFAULT_SENSITIVE_PATTERNS, InMemoryLedger } from "@agent-sh/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS, InMemoryLedger } from "@avifen/harness-core";
 import {
   loadDotEnv,
   makeReadExecutor,

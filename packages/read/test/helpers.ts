@@ -5,7 +5,7 @@ import {
   DEFAULT_SENSITIVE_PATTERNS,
   InMemoryCache,
   InMemoryLedger,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import type { ReadSessionConfig, TextReadResult } from "../src/types.js";
 
 export function makeTempDir(prefix = "read-test-"): string {

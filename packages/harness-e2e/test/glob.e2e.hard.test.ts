@@ -7,8 +7,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
-import type { GlobSessionConfig } from "@agent-sh/harness-glob";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
+import type { GlobSessionConfig } from "@avifen/harness-glob";
 import {
   bedrockAvailable,
   loadDotEnv,

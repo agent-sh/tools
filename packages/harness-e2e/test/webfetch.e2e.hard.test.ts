@@ -4,11 +4,11 @@ import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import type { WebFetchSessionConfig } from "@agent-sh/harness-webfetch";
-import { makeSessionCache } from "@agent-sh/harness-webfetch";
+import type { WebFetchSessionConfig } from "@avifen/harness-webfetch";
+import { makeSessionCache } from "@avifen/harness-webfetch";
 import {
   DEFAULT_SENSITIVE_PATTERNS,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import {
   bedrockAvailable,
   loadDotEnv,

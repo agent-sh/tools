@@ -542,7 +542,7 @@ Synthesized from the 22 sources:
 
 ---
 
-## LLM Tool-Use Gotchas (Implementation Notes for `@agent-sh/harness-*`)
+## LLM Tool-Use Gotchas (Implementation Notes for `@avifen/harness-*`)
 
 Seven specific LLM misuse patterns observed across the sample, with mitigation notes:
 

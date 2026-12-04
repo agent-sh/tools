@@ -2,7 +2,7 @@
 
 Language-server operations (hover, definition, references, symbols, implementation) with 1-indexed positions and `server_starting` retry hints.
 
-Rust port of [`@agent-sh/harness-lsp`](https://www.npmjs.com/package/@agent-sh/harness-lsp). Part of the [`harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context.
+Rust port of [`@avifen/harness-lsp`](https://www.npmjs.com/package/@avifen/harness-lsp). Part of the [`harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context.
 
 ## Install
 
@@ -30,7 +30,7 @@ Call `close_session().await` (from the `LspClient` trait) on the client before t
 
 ## Contract
 
-The full contract lives in [`agent-knowledge/design/lsp.md`](https://github.com/agent-sh/tools/blob/main/agent-knowledge/design/lsp.md). Changes to this crate must stay in sync with that spec, and with the TypeScript sibling at [`@agent-sh/harness-lsp`](https://www.npmjs.com/package/@agent-sh/harness-lsp).
+The full contract lives in [`agent-knowledge/design/lsp.md`](https://github.com/agent-sh/tools/blob/main/agent-knowledge/design/lsp.md). Changes to this crate must stay in sync with that spec, and with the TypeScript sibling at [`@avifen/harness-lsp`](https://www.npmjs.com/package/@avifen/harness-lsp).
 
 ## License
 

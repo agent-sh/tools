@@ -1,4 +1,4 @@
-# @agent-sh/harness-glob
+# @avifen/harness-glob
 
 ## 0.9.2
 

@@ -1,7 +1,7 @@
 {
-  "name": "@agent-sh/harness-tools",
+  "name": "@avifen/harness-tools",
   "version": "0.10.0",
-  "description": "Umbrella package and PI extension for @agent-sh/harness-* agent tools (read, write, grep, glob, bash, webfetch, websearch, lsp, skill)",
+  "description": "Umbrella package and PI extension for @avifen/harness-* agent tools (read, write, grep, glob, bash, webfetch, websearch, lsp, skill)",
   "keywords": [
     "ai",
     "agent",
@@ -117,17 +117,17 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "@agent-sh/harness-core": "workspace:*",
-    "@agent-sh/harness-read": "workspace:*",
-    "@agent-sh/harness-write": "workspace:*",
-    "@agent-sh/harness-grep": "workspace:*",
-    "@agent-sh/harness-glob": "workspace:*",
-    "@agent-sh/harness-bash": "workspace:*",
-    "@agent-sh/harness-webfetch": "workspace:*",
-    "@agent-sh/harness-websearch": "workspace:*",
-    "@agent-sh/harness-lsp": "workspace:*",
-    "@agent-sh/harness-skill": "workspace:*",
-    "@agent-sh/harness-batch": "workspace:*",
+    "@avifen/harness-core": "workspace:*",
+    "@avifen/harness-read": "workspace:*",
+    "@avifen/harness-write": "workspace:*",
+    "@avifen/harness-grep": "workspace:*",
+    "@avifen/harness-glob": "workspace:*",
+    "@avifen/harness-bash": "workspace:*",
+    "@avifen/harness-webfetch": "workspace:*",
+    "@avifen/harness-websearch": "workspace:*",
+    "@avifen/harness-lsp": "workspace:*",
+    "@avifen/harness-skill": "workspace:*",
+    "@avifen/harness-batch": "workspace:*",
     "typebox": "1.4.7"
   },
   "devDependencies": {

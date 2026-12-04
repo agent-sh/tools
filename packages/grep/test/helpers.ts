@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
 import type { GrepSessionConfig } from "../src/types.js";
 
 export function makeTempDir(prefix = "grep-test-"): string {

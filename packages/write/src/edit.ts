@@ -6,8 +6,8 @@ import {
   type ReadOperations,
   type ToolError,
   type WriteOperations,
-} from "@agent-sh/harness-core";
-import { isBinary } from "@agent-sh/harness-read";
+} from "@avifen/harness-core";
+import { isBinary } from "@avifen/harness-read";
 import { BINARY_SAMPLE_BYTES, MAX_EDIT_FILE_SIZE } from "./constants.js";
 import { applyEdit } from "./engine.js";
 import { fencePath, resolvePath, resolveSession, sha256Hex } from "./fence.js";

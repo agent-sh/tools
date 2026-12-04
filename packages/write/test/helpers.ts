@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import {
   DEFAULT_SENSITIVE_PATTERNS,
   InMemoryLedger,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import type { WriteSessionConfig } from "../src/types.js";
 
 export function makeTempDir(prefix = "write-test-"): string {

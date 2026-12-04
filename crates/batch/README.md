@@ -2,7 +2,7 @@
 
 Run one shell command across many directories: subdirectories of a path, a glob, or an explicit list. Sequential or parallel, with per-target timeouts, fail-fast and summary-only output.
 
-Rust port of [`@agent-sh/harness-batch`](https://www.npmjs.com/package/@agent-sh/harness-batch). Part of the [`harness-*`](https://github.com/agent-sh/tools) monorepo. See the top-level README for architectural context.
+Rust port of [`@avifen/harness-batch`](https://www.npmjs.com/package/@avifen/harness-batch). Part of the [`harness-*`](https://github.com/agent-sh/tools) monorepo. See the top-level README for architectural context.
 
 ## Install
 

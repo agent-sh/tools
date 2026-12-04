@@ -1,6 +1,6 @@
-import { glob, globToolDefinition } from "@agent-sh/harness-glob";
-import type { GlobSessionConfig } from "@agent-sh/harness-glob";
-import { formatToolError } from "@agent-sh/harness-core";
+import { glob, globToolDefinition } from "@avifen/harness-glob";
+import type { GlobSessionConfig } from "@avifen/harness-glob";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

@@ -1,7 +1,7 @@
 # Bash Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-21
-**Implementations**: TypeScript (`@agent-sh/harness-bash`), Rust (pending)
+**Implementations**: TypeScript (`@avifen/harness-bash`), Rust (pending)
 **Scope**: Language-neutral contract. Implementation files (`packages/bash/` for TS, `crates/bash/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.
@@ -64,7 +64,7 @@ Non-goals for v1: interactive command handling (stdin feeds, Y/n prompts, pagers
 
 ### 2.1 Known-alias pushback
 
-Mirrors the pattern shipped in `@agent-sh/harness-grep` §2.1 and `@agent-sh/harness-glob` §2.1. Reject common typos with a targeted redirect instead of a generic "Unknown key".
+Mirrors the pattern shipped in `@avifen/harness-grep` §2.1 and `@avifen/harness-glob` §2.1. Reject common typos with a targeted redirect instead of a generic "Unknown key".
 
 Required alias set (minimum):
 

@@ -1,21 +1,23 @@
-# @agent-sh/harness-skill
+# @avifen/harness-skill
 
 Authored [Agent Skills](https://agentskills.io) activation with progressive disclosure, permission-gated activation, and trust-gated project skills.
 
-Part of the [`@agent-sh/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
+Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo — see the top-level README for architectural context and the full tool surface.
 
 ## Install
 
 ```sh
-npm install @agent-sh/harness-skill
+npm install @avifen/harness-skill
 ```
+
+From the next npm release this package is `@avifen/harness-skill`. `@agent-sh/harness-skill` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 
 ## Usage
 
 ```ts
-import { skill, FilesystemSkillRegistry } from "@agent-sh/harness-skill";
+import { skill, FilesystemSkillRegistry } from "@avifen/harness-skill";
 
 const session = {
   cwd: process.cwd(),

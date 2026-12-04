@@ -1,1 +1,1 @@
-export * from "@agent-sh/harness-websearch";
+export * from "@avifen/harness-websearch";

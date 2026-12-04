@@ -1,7 +1,7 @@
 {
   "name": "@agent-sh/harness-e2e",
   "version": "0.0.0",
-  "description": "End-to-end harness running real LLM tool-call loops against @agent-sh/harness-* tools (Ollama + qwen3.5)",
+  "description": "End-to-end harness running real LLM tool-call loops against @avifen/harness-* tools (Ollama + qwen3.5)",
   "license": "MIT",
   "author": "Avi Fenesh",
   "homepage": "https://github.com/agent-sh/tools/tree/main/packages/harness-e2e#readme",
@@ -145,17 +145,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agent-sh/harness-core": "workspace:*",
-    "@agent-sh/harness-read": "workspace:*",
-    "@agent-sh/harness-write": "workspace:*",
-    "@agent-sh/harness-grep": "workspace:*",
-    "@agent-sh/harness-glob": "workspace:*",
-    "@agent-sh/harness-bash": "workspace:*",
-    "@agent-sh/harness-batch": "workspace:*",
-    "@agent-sh/harness-webfetch": "workspace:*",
-    "@agent-sh/harness-websearch": "workspace:*",
-    "@agent-sh/harness-lsp": "workspace:*",
-    "@agent-sh/harness-skill": "workspace:*"
+    "@avifen/harness-core": "workspace:*",
+    "@avifen/harness-read": "workspace:*",
+    "@avifen/harness-write": "workspace:*",
+    "@avifen/harness-grep": "workspace:*",
+    "@avifen/harness-glob": "workspace:*",
+    "@avifen/harness-bash": "workspace:*",
+    "@avifen/harness-batch": "workspace:*",
+    "@avifen/harness-webfetch": "workspace:*",
+    "@avifen/harness-websearch": "workspace:*",
+    "@avifen/harness-lsp": "workspace:*",
+    "@avifen/harness-skill": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

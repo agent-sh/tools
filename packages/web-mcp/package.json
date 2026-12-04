@@ -1,7 +1,7 @@
 {
-  "name": "@agent-sh/harness-web-mcp",
+  "name": "@avifen/harness-web-mcp",
   "version": "0.2.2",
-  "description": "MCP stdio server exposing @agent-sh/harness-websearch and @agent-sh/harness-webfetch to Claude Code, Codex and any MCP client: keyless web search plus SSRF-safe fetch with markdown extraction",
+  "description": "MCP stdio server exposing @avifen/harness-websearch and @avifen/harness-webfetch to Claude Code, Codex and any MCP client: keyless web search plus SSRF-safe fetch with markdown extraction",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -55,8 +55,8 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "@agent-sh/harness-webfetch": "workspace:*",
-    "@agent-sh/harness-websearch": "workspace:*",
+    "@avifen/harness-webfetch": "workspace:*",
+    "@avifen/harness-websearch": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2"
   },
   "devDependencies": {

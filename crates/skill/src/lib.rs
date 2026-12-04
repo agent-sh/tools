@@ -1,4 +1,4 @@
-//! Skill tool — Rust port of `@agent-sh/harness-skill`.
+//! Skill tool — Rust port of `@avifen/harness-skill`.
 //!
 //! Conforms to `agent-knowledge/design/skill.md`. Authored-skill
 //! activation only (v1): SKILL.md with frontmatter, progressive

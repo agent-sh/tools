@@ -1,7 +1,7 @@
 # Grep Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-20
-**Implementations**: TypeScript (`@agent-sh/harness-grep`), Rust (pending)
+**Implementations**: TypeScript (`@avifen/harness-grep`), Rust (pending)
 **Scope**: Language-neutral contract. Implementation files (`packages/grep/` for TS, `crates/grep/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.

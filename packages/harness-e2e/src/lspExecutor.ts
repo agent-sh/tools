@@ -1,9 +1,9 @@
 import {
   lsp,
   lspToolDefinition,
-} from "@agent-sh/harness-lsp";
-import type { LspSessionConfig } from "@agent-sh/harness-lsp";
-import { formatToolError } from "@agent-sh/harness-core";
+} from "@avifen/harness-lsp";
+import type { LspSessionConfig } from "@avifen/harness-lsp";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

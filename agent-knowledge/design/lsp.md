@@ -1,7 +1,7 @@
 # LSP Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-21
-**Implementations**: TypeScript (`@agent-sh/harness-lsp`), Rust (`harness-lsp` crate)
+**Implementations**: TypeScript (`@avifen/harness-lsp`), Rust (`harness-lsp` crate)
 **Scope**: Language-neutral contract. Implementation files (`packages/lsp/` for TS, `crates/lsp/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.
@@ -423,13 +423,13 @@ interface ServerHandle {
 }
 ```
 
-Core ships `@agent-sh/harness-lsp` with:
+Core ships `@avifen/harness-lsp` with:
 - **Default `SpawnLspClient`** — spawns server binaries from `.lsp.json`, speaks JSON-RPC over stdio.
 
 Adapter packages (separate, peer-installed):
-- `@agent-sh/harness-lsp-mcp` — proxy to an external MCP LSP server (mcp-language-server, lsp-mcp, etc.)
-- `@agent-sh/harness-lsp-stub` — in-memory stub for unit tests; lets us verify the orchestrator without spawning real servers.
-- Future `@agent-sh/harness-lsp-multilspy` — Python-based research-grade client.
+- `@avifen/harness-lsp-mcp` — proxy to an external MCP LSP server (mcp-language-server, lsp-mcp, etc.)
+- `@avifen/harness-lsp-stub` — in-memory stub for unit tests; lets us verify the orchestrator without spawning real servers.
+- Future `@avifen/harness-lsp-multilspy` — Python-based research-grade client.
 
 ---
 

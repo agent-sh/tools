@@ -1,4 +1,4 @@
-# @agent-sh/harness-lsp
+# @avifen/harness-lsp
 
 ## 0.10.0
 

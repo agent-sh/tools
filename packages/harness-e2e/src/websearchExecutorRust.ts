@@ -1,8 +1,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import path from "node:path";
-import { formatToolError, type ToolError } from "@agent-sh/harness-core";
-import type { WebSearchSessionConfig } from "@agent-sh/harness-websearch";
-import { websearchToolDefinition } from "@agent-sh/harness-websearch";
+import { formatToolError, type ToolError } from "@avifen/harness-core";
+import type { WebSearchSessionConfig } from "@avifen/harness-websearch";
+import { websearchToolDefinition } from "@avifen/harness-websearch";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

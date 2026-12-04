@@ -1,5 +1,5 @@
 /**
- * pi extension bridge for @agent-sh/harness-tools.
+ * pi extension bridge for @avifen/harness-tools.
  *
  * Registers every harness tool (read, write, edit, multiedit, grep, glob,
  * bash, bash_output, bash_kill, webfetch, websearch, lsp, skill) with the pi
@@ -22,14 +22,14 @@ import fs from "node:fs";
 import path from "node:path";
 import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { Type, type TSchema } from "typebox";
-import { formatToolError, InMemoryLedger, type Ledger, type PermissionPolicy, type ToolError } from "@agent-sh/harness-core";
+import { formatToolError, InMemoryLedger, type Ledger, type PermissionPolicy, type ToolError } from "@avifen/harness-core";
 
 // Tool functions + their definitions (for description text) + session types.
 import {
   read,
   readToolDefinition,
   type ReadSessionConfig,
-} from "@agent-sh/harness-read";
+} from "@avifen/harness-read";
 import {
   write,
   edit,
@@ -38,18 +38,18 @@ import {
   editToolDefinition,
   multieditToolDefinition,
   type WriteSessionConfig,
-} from "@agent-sh/harness-write";
+} from "@avifen/harness-write";
 import {
   grep,
   grepToolDefinition,
   type GrepParams as GrepParamsInput,
   type GrepSessionConfig,
-} from "@agent-sh/harness-grep";
+} from "@avifen/harness-grep";
 import {
   glob,
   globToolDefinition,
   type GlobSessionConfig,
-} from "@agent-sh/harness-glob";
+} from "@avifen/harness-glob";
 import {
   bash,
   bashOutput,
@@ -58,35 +58,35 @@ import {
   bashOutputToolDefinition,
   bashKillToolDefinition,
   type BashSessionConfig,
-} from "@agent-sh/harness-bash";
+} from "@avifen/harness-bash";
 import {
   webfetch,
   webfetchToolDefinition,
   makeSessionCache,
   type WebFetchSessionConfig,
-} from "@agent-sh/harness-webfetch";
+} from "@avifen/harness-webfetch";
 import {
   websearch,
   websearchToolDefinition,
   type WebSearchSessionConfig,
-} from "@agent-sh/harness-websearch";
+} from "@avifen/harness-websearch";
 import {
   lsp,
   lspToolDefinition,
   type LspSessionConfig,
-} from "@agent-sh/harness-lsp";
+} from "@avifen/harness-lsp";
 import {
   skill,
   skillToolDefinition,
   FilesystemSkillRegistry,
   type SkillSessionConfig,
-} from "@agent-sh/harness-skill";
+} from "@avifen/harness-skill";
 import {
   executeBatch,
   batchToolDefinition,
   safeParseBatchParams,
   type BatchParams,
-} from "@agent-sh/harness-batch";
+} from "@avifen/harness-batch";
 
 // ---------------------------------------------------------------------------
 // Result mapping

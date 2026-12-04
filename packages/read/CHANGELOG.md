@@ -1,4 +1,4 @@
-# @agent-sh/harness-read
+# @avifen/harness-read
 
 ## 0.9.2
 

@@ -4,7 +4,7 @@ import type {
   ReadOperations,
   ToolError,
   WriteOperations,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 
 export interface EditSpec {
   readonly old_string: string;

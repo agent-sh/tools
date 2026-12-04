@@ -10,8 +10,8 @@ if (arg === "--help" || arg === "-h") {
   process.stdout.write(`harness-web-mcp ${SERVER_VERSION}: MCP stdio server with websearch + webfetch.
 
 Register it with your agent:
-  claude mcp add -s user harness-web -- npx -y @agent-sh/harness-web-mcp
-  codex mcp add harness-web -- npx -y @agent-sh/harness-web-mcp
+  claude mcp add -s user harness-web -- npx -y @avifen/harness-web-mcp
+  codex mcp add harness-web -- npx -y @avifen/harness-web-mcp
 
 Optional environment: BRAVE_API_KEY, TAVILY_API_KEY, EXA_API_KEY, PARALLEL_API_KEY,
 SEARXNG_URL, HARNESS_WEB_FETCH_ALLOW_LOOPBACK=1, HARNESS_WEB_FETCH_ALLOW_PRIVATE=1.

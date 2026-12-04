@@ -1,7 +1,7 @@
 import type {
   PermissionPolicy,
   ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 
 export interface BashParams {
   readonly command: string;

@@ -1,4 +1,4 @@
-//! WebSearch tool — Rust port of `@agent-sh/harness-websearch`.
+//! WebSearch tool — Rust port of `@avifen/harness-websearch`.
 //!
 //! Conforms to `agent-knowledge/design/websearch.md`. Same contract as the
 //! TS package: declarative web search via a session-configured SearXNG

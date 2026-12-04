@@ -1,1 +1,1 @@
-export * from "@agent-sh/harness-lsp";
+export * from "@avifen/harness-lsp";

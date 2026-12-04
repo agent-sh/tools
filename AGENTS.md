@@ -1,4 +1,4 @@
-# AGENTS.md: `@agent-sh/harness-*` monorepo
+# AGENTS.md: `@avifen/harness-*` monorepo
 
 Guidance for AI agents working on this repo. The repo builds LLM-facing agent
 tools (Read, Write, Grep, Glob, ...) as a TypeScript-first npm library, with
@@ -110,8 +110,8 @@ be for deterministic code, not less. Cover every edge case, every
 - E2E model: `qwen3.5:27b-q4_K_M` on local Ollama, GPU-offloaded on
   RTX 5090 Laptop (CUDA 12.0). Thinking on. See
   `packages/harness-e2e/test/read.e2e.test.ts` for the canonical shape.
-- Published surface: umbrella `@agent-sh/harness-tools` plus per-tool
-  packages (`@agent-sh/harness-read`, `-write`, `-grep`, `-glob`, ...).
+- Published surface: umbrella `@avifen/harness-tools` plus per-tool
+  packages (`@avifen/harness-read`, `-write`, `-grep`, `-glob`, ...).
 
 ## Working agreement
 

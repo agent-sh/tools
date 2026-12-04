@@ -1,8 +1,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import path from "node:path";
-import { formatToolError, type ToolError } from "@agent-sh/harness-core";
-import type { GrepSessionConfig } from "@agent-sh/harness-grep";
-import { grepToolDefinition } from "@agent-sh/harness-grep";
+import { formatToolError, type ToolError } from "@avifen/harness-core";
+import type { GrepSessionConfig } from "@avifen/harness-grep";
+import { grepToolDefinition } from "@avifen/harness-grep";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

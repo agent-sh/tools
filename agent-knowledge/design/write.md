@@ -1,7 +1,7 @@
 # Write Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-20
-**Implementations**: TypeScript (`@agent-sh/harness-write`), Rust (pending)
+**Implementations**: TypeScript (`@avifen/harness-write`), Rust (pending)
 **Scope**: Language-neutral contract for Write, Edit, and MultiEdit. Implementation files (`packages/write/` for TS, `crates/write/` for Rust) must conform.
 **Companion**: `read.md` (shared ledger + path-safety + permission hook).
 

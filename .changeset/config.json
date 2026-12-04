@@ -8,17 +8,17 @@
   "fixed": [],
   "linked": [
     [
-      "@agent-sh/harness-core",
-      "@agent-sh/harness-read",
-      "@agent-sh/harness-write",
-      "@agent-sh/harness-grep",
-      "@agent-sh/harness-glob",
-      "@agent-sh/harness-bash",
-      "@agent-sh/harness-webfetch",
-      "@agent-sh/harness-websearch",
-      "@agent-sh/harness-lsp",
-      "@agent-sh/harness-skill",
-      "@agent-sh/harness-tools"
+      "@avifen/harness-core",
+      "@avifen/harness-read",
+      "@avifen/harness-write",
+      "@avifen/harness-grep",
+      "@avifen/harness-glob",
+      "@avifen/harness-bash",
+      "@avifen/harness-webfetch",
+      "@avifen/harness-websearch",
+      "@avifen/harness-lsp",
+      "@avifen/harness-skill",
+      "@avifen/harness-tools"
     ]
   ],
   "ignore": ["@agent-sh/harness-e2e"]

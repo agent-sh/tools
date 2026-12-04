@@ -1,8 +1,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import path from "node:path";
-import { formatToolError, type ToolError } from "@agent-sh/harness-core";
-import type { ReadSessionConfig } from "@agent-sh/harness-read";
-import { readToolDefinition } from "@agent-sh/harness-read";
+import { formatToolError, type ToolError } from "@avifen/harness-core";
+import type { ReadSessionConfig } from "@avifen/harness-read";
+import { readToolDefinition } from "@avifen/harness-read";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

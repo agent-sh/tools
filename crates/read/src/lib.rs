@@ -1,4 +1,4 @@
-//! Read tool — Rust port of `@agent-sh/harness-read`.
+//! Read tool — Rust port of `@avifen/harness-read`.
 //!
 //! Conforms to `agent-knowledge/design/read.md`. Same contract as the TS
 //! package: discriminated-union result (`text | directory | attachment |

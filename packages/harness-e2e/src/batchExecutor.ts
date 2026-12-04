@@ -1,5 +1,5 @@
-import { batchToolDefinition, executeBatch, safeParseBatchParams } from "@agent-sh/harness-batch";
-import { formatToolError, toolError } from "@agent-sh/harness-core";
+import { batchToolDefinition, executeBatch, safeParseBatchParams } from "@avifen/harness-batch";
+import { formatToolError, toolError } from "@avifen/harness-core";
 import type { ToolExecutor } from "./agent.js";
 
 export function makeBatchExecutor(workspaceRoot: string): ToolExecutor {

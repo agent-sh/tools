@@ -7,8 +7,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SENSITIVE_PATTERNS } from "@agent-sh/harness-core";
-import type { GrepSessionConfig } from "@agent-sh/harness-grep";
+import { DEFAULT_SENSITIVE_PATTERNS } from "@avifen/harness-core";
+import type { GrepSessionConfig } from "@avifen/harness-grep";
 import {
   bedrockAvailable,
   expectSequence,

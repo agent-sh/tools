@@ -9,7 +9,7 @@ import type { GlobEngine, GlobEngineInput } from "./types.js";
  * when a numeric `fd` is present, which writes directly to the real fd and
  * bypasses this `write` callback — leaking ripgrep's output onto the host's
  * process.stdout. Omitting `fd` forces the bundled WASI shim, which honors
- * the `write` callback. Same fix as @agent-sh/harness-grep's LineQueue.
+ * the `write` callback. Same fix as @avifen/harness-grep's LineQueue.
  */
 class LineQueue {
   private readonly lines: string[] = [];

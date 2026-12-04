@@ -1,5 +1,5 @@
 {
-  "name": "@agent-sh/harness-websearch",
+  "name": "@avifen/harness-websearch",
   "version": "0.9.2",
   "description": "WebSearch tool for AI agent harnesses: zero-config keyless web search (Exa/Parallel/Mojeek/Marginalia/Wikipedia fallback chain) with optional Brave/Tavily/SearXNG backends, SSRF defense, declarative query controls, result-count cap, and a discriminated result surface",
   "keywords": [
@@ -54,7 +54,7 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "@agent-sh/harness-core": "workspace:*",
+    "@avifen/harness-core": "workspace:*",
     "undici": "^7.30.2",
     "valibot": "^1.5.0"
   },

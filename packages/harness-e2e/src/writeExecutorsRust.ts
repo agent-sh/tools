@@ -1,13 +1,13 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { formatToolError, type ToolError } from "@agent-sh/harness-core";
-import type { WriteSessionConfig } from "@agent-sh/harness-write";
+import { formatToolError, type ToolError } from "@avifen/harness-core";
+import type { WriteSessionConfig } from "@avifen/harness-write";
 import {
   writeToolDefinition,
   editToolDefinition,
   multieditToolDefinition,
-} from "@agent-sh/harness-write";
+} from "@avifen/harness-write";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

@@ -24,7 +24,7 @@ The consumer of the tool we're designing is a real LLM, running in **autonomous*
 
 ## TL;DR — the fourteen decisions, compressed
 
-1. **Tool name**: `WebFetch` wins the training-signal argument for Claude-trained models (Claude Code, Claude Agent SDK). `web_fetch` (snake_case) has roughly equal presence from Gemini CLI, MCP reference fetch server, Anthropic API server-tool, Pydantic-AI. `webfetch` (OpenCode, lowercase-no-underscore) is a third-place variant. `fetchUrlContent` (Continue), `web_read` (OpenHands), `Scrape Website` (CrewAI) are harness-local vocabulary and don't generalize. For `@agent-sh/harness-*` the Claude-convention pick (`WebFetch`) is consistent with our Read/Write/Edit/Glob/Grep/Bash names and gets the strongest training signal.
+1. **Tool name**: `WebFetch` wins the training-signal argument for Claude-trained models (Claude Code, Claude Agent SDK). `web_fetch` (snake_case) has roughly equal presence from Gemini CLI, MCP reference fetch server, Anthropic API server-tool, Pydantic-AI. `webfetch` (OpenCode, lowercase-no-underscore) is a third-place variant. `fetchUrlContent` (Continue), `web_read` (OpenHands), `Scrape Website` (CrewAI) are harness-local vocabulary and don't generalize. For `@avifen/harness-*` the Claude-convention pick (`WebFetch`) is consistent with our Read/Write/Edit/Glob/Grep/Bash names and gets the strongest training signal.
 2. **URL validation**: schemes are universally restricted to `http://` and `https://` (Gemini CLI: `"Only http and https are supported."`; OpenCode: `"URL must start with http:// or https://"`). Most harnesses stop there. Only **Gemini CLI** and **Pydantic-AI** explicitly block `localhost`/`127.0.0.1`/private IP ranges at the tool layer. The other harnesses inherit whatever the network stack does, i.e. nothing.
 3. **Redirect policy**: silently followed everywhere. The MCP Fetch reference server sets `follow_redirects=True` explicitly. Gemini CLI, OpenCode, Continue: implicit via the underlying `fetch`/`httpx`/`Effect.request`. **No harness in the sample reports the redirect chain to the model.** This is a genuine design gap: the effective host changes, the SSRF surface changes, the domain-filter allowlist may be bypassed by redirect.
 4. **HTTP verb scope**: almost universally GET-only. Claude Code's `WebFetch`, Gemini CLI's `web_fetch`, OpenCode's `webfetch`, MCP Fetch, Pydantic-AI's `web_fetch_tool`, Anthropic API's `web_fetch_20250910` all accept only a URL, no verb parameter. The lone exception at the library tier is **LangChain's RequestsToolkit** which exposes `RequestsGetTool`, `RequestsPostTool`, `RequestsPatchTool`, `RequestsPutTool`, `RequestsDeleteTool` as separate tools — gated behind an `allow_dangerous_requests=True` flag that refuses to instantiate otherwise. Codex CLI's own `web_search` is cached-by-default OpenAI-hosted; any write-verb work collapses into `shell` + `curl -X POST`.
@@ -366,7 +366,7 @@ The OpenAI Agents SDK has no first-party HTTP-fetch tool. Web access is via:
 
 **No prompt-injection defense is described at the SDK tool layer.** Defense is delegated to the hosted tool's implementation (for WebSearchTool) or to the MCP server (for fetch).
 
-**Design takeaway**: the SDK is the "compose your own" option. For teams using Agents SDK, our `@agent-sh/harness-webfetch` package would ship as a function-tool (the SDK's local tool shape) that they import and register — same shape as any other Agents-SDK local tool.
+**Design takeaway**: the SDK is the "compose your own" option. For teams using Agents SDK, our `@avifen/harness-webfetch` package would ship as a function-tool (the SDK's local tool shape) that they import and register — same shape as any other Agents-SDK local tool.
 
 ### 9. Pydantic-AI `web_fetch_tool` — SSRF-first positioning
 
@@ -478,7 +478,7 @@ Yes, enforced at the tool layer. Blocklist the set Gemini CLI blocks: `localhost
 
 **E. Caching — library or harness concern?**
 
-Harness. The library's `fetch(url, options)` should not maintain a disk-backed cache. Rationale: (a) caching is session-scoped for autonomous agents (a 15-minute cache helps on a single task, not across tasks, so the natural TTL is the session); (b) cache-key semantics vary by content type (HTML no-cache meta vs HTTP ETags vs cache-control headers vs PDF content-hash) and the library shouldn't be in the HTTP-semantics business; (c) the hostname-safety preflight cache that Claude Code uses is an Anthropic-specific behavior — harnesses built on Anthropic will want it, harnesses built on Bedrock / local Ollama will not. Conclusion: expose a `cacheAdapter?: CacheAdapter` hook, provide an `InMemoryCache` reference implementation in a sibling `@agent-sh/harness-webfetch-cache` package, do not build caching into the core primitive.
+Harness. The library's `fetch(url, options)` should not maintain a disk-backed cache. Rationale: (a) caching is session-scoped for autonomous agents (a 15-minute cache helps on a single task, not across tasks, so the natural TTL is the session); (b) cache-key semantics vary by content type (HTML no-cache meta vs HTTP ETags vs cache-control headers vs PDF content-hash) and the library shouldn't be in the HTTP-semantics business; (c) the hostname-safety preflight cache that Claude Code uses is an Anthropic-specific behavior — harnesses built on Anthropic will want it, harnesses built on Bedrock / local Ollama will not. Conclusion: expose a `cacheAdapter?: CacheAdapter` hook, provide an `InMemoryCache` reference implementation in a sibling `@avifen/harness-webfetch-cache` package, do not build caching into the core primitive.
 
 **F. Permission-hook contract — extra fields beyond the Bash hook?**
 
@@ -500,9 +500,9 @@ The `conversationUrls` field is the load-bearing addition — a harness that imp
 
 **G. Headless browser vs HTTP-only split — where's the line?**
 
-WebFetch is strictly HTTP fetch. For JS-heavy / SPA-rendered / form-filling flows, agents should use a separate `Browser` tool (our future `@agent-sh/harness-browser` package, likely backed by Playwright or Chrome DevTools Protocol). The documentation should explicitly route the model: *"This tool fetches the raw HTTP response. For JavaScript-rendered content, forms, authentication flows, or multi-step browser interactions, use the Browser tool (if available) or a shell command like `curl` plus an explicit cookie/header strategy."* This mirrors Continue.dev's *"Do NOT use this for files"* escape-hatch wording, and OpenCode's *"should only be used when no better-targeted alternative exists."* The split is operationally important: HTTP fetch is cheap, deterministic, and SSRF-bounded; browser is expensive, non-deterministic, and has a much larger attack surface (JS execution, CDP session state). Collapsing them into one tool is a category error.
+WebFetch is strictly HTTP fetch. For JS-heavy / SPA-rendered / form-filling flows, agents should use a separate `Browser` tool (our future `@avifen/harness-browser` package, likely backed by Playwright or Chrome DevTools Protocol). The documentation should explicitly route the model: *"This tool fetches the raw HTTP response. For JavaScript-rendered content, forms, authentication flows, or multi-step browser interactions, use the Browser tool (if available) or a shell command like `curl` plus an explicit cookie/header strategy."* This mirrors Continue.dev's *"Do NOT use this for files"* escape-hatch wording, and OpenCode's *"should only be used when no better-targeted alternative exists."* The split is operationally important: HTTP fetch is cheap, deterministic, and SSRF-bounded; browser is expensive, non-deterministic, and has a much larger attack surface (JS execution, CDP session state). Collapsing them into one tool is a category error.
 
-## 17. Design choices for `@agent-sh/harness-webfetch`
+## 17. Design choices for `@avifen/harness-webfetch`
 
 Synthesizing everything above:
 
@@ -582,8 +582,8 @@ Draft (to be refined via `testing-harness-tools.md` §tool-description quality t
 
 ### Packaging
 
-- `@agent-sh/harness-webfetch` — the core tool.
-- `@agent-sh/harness-webfetch-cache` — optional in-memory / disk cache adapter.
+- `@avifen/harness-webfetch` — the core tool.
+- `@avifen/harness-webfetch-cache` — optional in-memory / disk cache adapter.
 - Prompt-injection / SSRF test matrix in `packages/harness-e2e/test/webfetch.e2e.test.ts`, covering:
   - Golden path (fetch a public docs page, get markdown)
   - SSRF (fetch `http://127.0.0.1/` — must return `url_private_range`)

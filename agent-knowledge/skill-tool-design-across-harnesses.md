@@ -3,7 +3,7 @@
 **Generated**: 2026-04-22
 **Sources**: 40 resources analyzed
 **Depth**: deep
-**Scope**: The "Skill" primitive as shipped (and deliberately not shipped) across the 2026 agent-harness ecosystem. Concrete tool schemas, discovery, activation, invalidation, and the design question: **should `@agent-sh/harness-*` ship a typed `skill` tool?**
+**Scope**: The "Skill" primitive as shipped (and deliberately not shipped) across the 2026 agent-harness ecosystem. Concrete tool schemas, discovery, activation, invalidation, and the design question: **should `@avifen/harness-*` ship a typed `skill` tool?**
 
 ## What this guide is (and isn't)
 
@@ -13,7 +13,7 @@ This is a **tool-design audit for the Skill pattern**, parallel in shape to our 
 - What's the SKILL.md standard (from agentskills.io) vs per-harness extensions?
 - Skill vs MCP vs subagent vs hook — where does the line actually hold?
 - For autonomous-agent scenarios, what job does Skill do that a system prompt doesn't?
-- Does it make sense to design a `skill` tool for `@agent-sh/harness-*`?
+- Does it make sense to design a `skill` tool for `@avifen/harness-*`?
 
 For the cross-harness tool surface matrix (who ships Skill at all), see `harness-tool-surface-audit.md`. For the architectural framing (harness vs SDK), see `ai-agent-harness-tooling.md`.
 
@@ -457,7 +457,7 @@ Other non-shippers (or deferred shippers):
 
 **Is Skill actually better than "put it in the system prompt"?** The evidence argues yes, with three mechanisms: (1) ~100 tokens per skill catalog vs full-body cost, (2) user-authorable without harness redeploy, (3) composable activation. Anthropic's internal evaluations (per the Oct 2025 announcement) show skills "unlock substantial capabilities" without the MCP token cost. Simon Willison's "maybe a bigger deal than MCP" echoes this with concrete numbers: MCP GitHub alone = "tens of thousands of tokens", skills = "few dozen extra tokens per skill." For autonomous use-cases, the math is especially compelling.
 
-## 10. Design recommendation for `@agent-sh/harness-*`
+## 10. Design recommendation for `@avifen/harness-*`
 
 Given: we ship Read, Write, Edit, Grep, Glob. We're planning Bash, WebFetch, AskUserQuestion, LSP as next. Our posture: **autonomous mode, no `ask`, fail-closed without a hook** (CLAUDE.md Decision D11), tool-library not harness (we don't own the loop).
 
@@ -536,9 +536,9 @@ interface LoadedSkill {
 ```
 
 We ship:
-- `@agent-sh/harness-skill` — the tool + `FilesystemSkillRegistry` (scans `.agents/skills/`, `.claude/skills/`, configurable extras).
-- `@agent-sh/harness-skill-mcp` — adapter that proxies to an MCP skills server (future).
-- `@agent-sh/harness-skill-stub` — in-memory registry for unit tests.
+- `@avifen/harness-skill` — the tool + `FilesystemSkillRegistry` (scans `.agents/skills/`, `.claude/skills/`, configurable extras).
+- `@avifen/harness-skill-mcp` — adapter that proxies to an MCP skills server (future).
+- `@avifen/harness-skill-stub` — in-memory registry for unit tests.
 
 Discovery *details* (glob patterns, precedence, caching) live in the registry, not our tool. This keeps the tool tight.
 
@@ -664,13 +664,13 @@ The harness decides whether to put this in system prompt (Pattern B) or tool des
 
 17. **`allowed-tools` in a skill is a power-feature; use sparingly.** It effectively creates a per-skill permission model. Misuse = agent punches through deny rules during that skill. Good for `Bash(git:*)` on a `/commit` skill; bad for `Bash(*)` generally.
 
-## 13. Worked example — a `skill` tool for `@agent-sh/harness-skill`
+## 13. Worked example — a `skill` tool for `@avifen/harness-skill`
 
 Concrete sketch of the v1 package surface (not code I'm going to write, a design target):
 
 ```typescript
-// @agent-sh/harness-skill
-import { createTool } from "@agent-sh/harness-core";
+// @avifen/harness-skill
+import { createTool } from "@avifen/harness-core";
 import { Type } from "valibot";
 
 export function createSkillTool(options: {

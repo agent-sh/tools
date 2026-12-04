@@ -6,8 +6,8 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import {
   DEFAULT_SENSITIVE_PATTERNS,
   InMemoryLedger,
-} from "@agent-sh/harness-core";
-import type { WriteSessionConfig } from "@agent-sh/harness-write";
+} from "@avifen/harness-core";
+import type { WriteSessionConfig } from "@avifen/harness-write";
 import {
   bedrockAvailable,
   expectSequence,
@@ -27,7 +27,7 @@ import {
   warmupOllama,
   type AgentTraceEvent,
 } from "../src/index.js";
-import type { ReadSessionConfig } from "@agent-sh/harness-read";
+import type { ReadSessionConfig } from "@avifen/harness-read";
 
 /**
  * Engine-swap for parity testing. HARNESS_WRITE_ENGINE=rust routes every

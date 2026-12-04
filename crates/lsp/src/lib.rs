@@ -1,4 +1,4 @@
-//! LSP tool — Rust port of `@agent-sh/harness-lsp`.
+//! LSP tool — Rust port of `@avifen/harness-lsp`.
 //!
 //! Conforms to `agent-knowledge/design/lsp.md`. Same contract as the TS
 //! package: 1-indexed position boundary, discriminated-union result,

@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import { MAX_NAME_LENGTH, SKILL_NAME_RE } from "./constants.js";
 import type { SkillParams } from "./types.js";
 

@@ -3,7 +3,7 @@ import {
   matchesAnyPattern,
   toolError,
   type ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import type {
   LoadedSkill,
   SkillPermissionPolicy,

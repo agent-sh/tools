@@ -3,7 +3,7 @@ import {
   safeParseWriteParams,
   safeParseEditParams,
   safeParseMultiEditParams,
-} from "@agent-sh/harness-write";
+} from "@avifen/harness-write";
 
 /**
  * Schema drift test — pins the *tolerance* behavior of the public

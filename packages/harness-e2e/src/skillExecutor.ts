@@ -1,6 +1,6 @@
-import { skill, skillToolDefinition } from "@agent-sh/harness-skill";
-import type { SkillSessionConfig } from "@agent-sh/harness-skill";
-import { formatToolError } from "@agent-sh/harness-core";
+import { skill, skillToolDefinition } from "@avifen/harness-skill";
+import type { SkillSessionConfig } from "@avifen/harness-skill";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

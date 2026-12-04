@@ -39,11 +39,11 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import {
   DEFAULT_SENSITIVE_PATTERNS,
   InMemoryLedger,
-} from "@agent-sh/harness-core";
-import type { GlobSessionConfig } from "@agent-sh/harness-glob";
-import type { GrepSessionConfig } from "@agent-sh/harness-grep";
-import type { ReadSessionConfig } from "@agent-sh/harness-read";
-import type { WriteSessionConfig } from "@agent-sh/harness-write";
+} from "@avifen/harness-core";
+import type { GlobSessionConfig } from "@avifen/harness-glob";
+import type { GrepSessionConfig } from "@avifen/harness-grep";
+import type { ReadSessionConfig } from "@avifen/harness-read";
+import type { WriteSessionConfig } from "@avifen/harness-write";
 import {
   bedrockAvailable,
   loadDotEnv,

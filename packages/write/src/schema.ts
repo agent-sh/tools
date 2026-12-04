@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import type { EditParams, MultiEditParams, WriteParams } from "./types.js";
 
 const NonEmptyString = v.pipe(v.string(), v.minLength(1));

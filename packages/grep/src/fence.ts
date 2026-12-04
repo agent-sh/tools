@@ -6,7 +6,7 @@ import {
   toolError,
   type ReadOperations,
   type ToolError,
-} from "@agent-sh/harness-core";
+} from "@avifen/harness-core";
 import type { GrepSessionConfig } from "./types.js";
 
 export async function resolveSearchPath(

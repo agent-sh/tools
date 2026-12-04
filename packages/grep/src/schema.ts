@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import type { ToolDefinition } from "@agent-sh/harness-core";
+import type { ToolDefinition } from "@avifen/harness-core";
 import type { GrepParams } from "./types.js";
 
 const OutputModeSchema = v.picklist(

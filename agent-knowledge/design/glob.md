@@ -1,7 +1,7 @@
 # Glob Tool — Cross-Language Design Spec
 
 **Status**: Draft v1 — 2026-04-20
-**Implementations**: TypeScript (`@agent-sh/harness-glob`), Rust (pending)
+**Implementations**: TypeScript (`@avifen/harness-glob`), Rust (pending)
 **Scope**: Language-neutral contract. Implementation files (`packages/glob/` for TS, `crates/glob/` for Rust) must conform.
 
 This spec is the source of truth. Implementation-specific ergonomics are allowed; public semantics are not.
@@ -62,7 +62,7 @@ Non-goals: content search (that is the Grep tool), directory tree rendering, fil
 
 ### 2.1 Known-alias pushback
 
-Models routinely pass alternate names for common parameters. Instead of the generic "Unknown key: X" we emit a targeted INVALID_PARAM with a redirect. Mirrors `@agent-sh/harness-grep`'s §2.1.
+Models routinely pass alternate names for common parameters. Instead of the generic "Unknown key: X" we emit a targeted INVALID_PARAM with a redirect. Mirrors `@avifen/harness-grep`'s §2.1.
 
 Required aliases for Glob (minimum set):
 
@@ -216,7 +216,7 @@ Two-stage pipeline:
 1. **Enumeration** — ripgrep `--files` (no pattern filter) lists every file in the search root that respects `.gitignore` / `.ignore` / `.rgignore` / hidden-file rules.
 2. **Pattern match** — in-process using `picomatch` with bash-glob semantics against paths relative to the search root.
 
-For the TypeScript implementation, stage (1) uses `pi0/ripgrep` (WASM, same dep as `@agent-sh/harness-grep`); stage (2) uses `picomatch` (~50 KB, no transitive deps, battle-tested — dep of fast-glob/micromatch).
+For the TypeScript implementation, stage (1) uses `pi0/ripgrep` (WASM, same dep as `@avifen/harness-grep`); stage (2) uses `picomatch` (~50 KB, no transitive deps, battle-tested — dep of fast-glob/micromatch).
 
 ### Why two stages instead of rg's built-in `-g`
 

@@ -1,4 +1,4 @@
-//! WebFetch tool — Rust port of `@agent-sh/harness-webfetch`.
+//! WebFetch tool — Rust port of `@avifen/harness-webfetch`.
 //!
 //! Conforms to `agent-knowledge/design/webfetch.md`. Same contract as the
 //! TS package: HTTP GET/POST with tool-layer SSRF defense, manual

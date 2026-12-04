@@ -1,9 +1,9 @@
 import {
   webfetch,
   webfetchToolDefinition,
-} from "@agent-sh/harness-webfetch";
-import type { WebFetchSessionConfig } from "@agent-sh/harness-webfetch";
-import { formatToolError } from "@agent-sh/harness-core";
+} from "@avifen/harness-webfetch";
+import type { WebFetchSessionConfig } from "@avifen/harness-webfetch";
+import { formatToolError } from "@avifen/harness-core";
 import type { OllamaTool } from "./ollama.js";
 import type { ToolExecutor } from "./agent.js";
 

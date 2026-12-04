@@ -1,7 +1,7 @@
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { toolError, type ToolError } from "@agent-sh/harness-core";
+import { toolError, type ToolError } from "@avifen/harness-core";
 import {
   CACHE_TTL_MS,
   DEFAULT_MAX_REDIRECTS,

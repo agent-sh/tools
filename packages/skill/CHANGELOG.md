@@ -1,4 +1,4 @@
-# @agent-sh/harness-skill
+# @avifen/harness-skill
 
 ## 0.9.2
 

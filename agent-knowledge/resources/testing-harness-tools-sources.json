@@ -4,7 +4,7 @@
   "generated": "2026-04-20T00:00:00Z",
   "depth": "medium",
   "totalSources": 20,
-  "notes": "Specialized for @agent-sh/harness-* (TypeScript library shipping LLM-facing tools). Confidence is high for live-fetched external sources and in-repo anchors; moderate for secondary sources that redirected or returned partial content.",
+  "notes": "Specialized for @avifen/harness-* (TypeScript library shipping LLM-facing tools). Confidence is high for live-fetched external sources and in-repo anchors; moderate for secondary sources that redirected or returned partial content.",
   "sources": [
     {
       "url": "https://platform.claude.com/docs/en/docs/test-and-evaluate/develop-tests",
