@@ -189,7 +189,7 @@ cargo test --workspace                       # Rust (stable toolchain)
 
 **End-to-end runs against real models.** `packages/harness-e2e` drives tool-call loops on `gemma4:e2b`, `gemma4:26b`, `qwen3:8b` and `qwen3.5:27b-q4_K_M` (Ollama), plus Claude Opus on Bedrock. Baselines in `packages/harness-e2e/baselines/` (gitignored, recorded locally with `aggregate:<tool>:update`) encode what "good" looks like per tool and model; `pnpm --filter @agent-sh/harness-e2e aggregate:<tool>:check` compares a fresh run against them.
 
-**Releases** use [Changesets](https://github.com/changesets/changesets). Add one with `pnpm changeset` in your PR. On merge to `main`, the release workflow opens a "chore: version packages" PR, and merging that publishes to npm. Rust crates publish from version tags. Required repository secrets: `NPM_TOKEN` (publish rights on the `@agent-sh` scope) and `CARGO_REGISTRY_TOKEN`.
+**Releases** use [Changesets](https://github.com/changesets/changesets). Add one with `pnpm changeset` in your PR. On merge to `main`, the release workflow opens a "chore: version packages" PR, and merging that publishes to npm. Rust crates publish from version tags. Required repository secrets: `NPM_TOKEN` (publish rights on the `@avifen` scope) and `CARGO_REGISTRY_TOKEN`.
 
 **Contributing.** The specs in [`agent-knowledge/design/`](./agent-knowledge/design/) are canonical: a behavior change updates the spec in the same PR, and vice versa. See [`AGENTS.md`](./AGENTS.md).
 
