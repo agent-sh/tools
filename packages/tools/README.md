@@ -10,7 +10,7 @@ Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo â€
 npm install @avifen/harness-tools
 ```
 
-From the next npm release this package is `@avifen/harness-tools`. `@agent-sh/harness-tools` stays at its last published version, 0.10.0.
+This package is now `@avifen/harness-tools`. `@agent-sh/harness-tools` stays at its last published version, 0.10.0.
 
 Requires Node 22.22.2+, 24.15.0+ or 26+.
 

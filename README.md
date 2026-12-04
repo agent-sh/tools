@@ -55,7 +55,7 @@ npm install @avifen/harness-tools        # everything
 npm install @avifen/harness-websearch    # or just the tools you need
 ```
 
-From the next npm release these packages are `@avifen/harness-*`, the MCP server below included. The `@agent-sh/harness-*` names stay at their last published versions.
+These packages are now `@avifen/harness-*`, the MCP server below included. The `@agent-sh/harness-*` names stay at their last published versions.
 
 Node.js ≥ 20 for the single-tool packages. `@avifen/harness-tools`, `@avifen/harness-webfetch` and `@avifen/harness-web-mcp` need Node 22.22.2+, 24.15.0+ or 26+. ESM and CommonJS builds, with TypeScript types.
 

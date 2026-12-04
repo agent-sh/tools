@@ -10,7 +10,7 @@ Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo. S
 npm install @avifen/harness-batch
 ```
 
-From the next npm release this package is `@avifen/harness-batch`. `@agent-sh/harness-batch` stays at its last published version, 0.1.3.
+This package is now `@avifen/harness-batch`. `@agent-sh/harness-batch` stays at its last published version, 0.1.3.
 
 Requires Node ≥ 20.
 

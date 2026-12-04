@@ -14,7 +14,7 @@ This is a runtime-only dependency of every other harness tool. You typically don
 npm install @avifen/harness-core
 ```
 
-From the next npm release this package is `@avifen/harness-core`. `@agent-sh/harness-core` stays at its last published version, 0.9.2.
+This package is now `@avifen/harness-core`. `@agent-sh/harness-core` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 

@@ -21,7 +21,7 @@ claude mcp add -s user harness-web -- npx -y @avifen/harness-web-mcp
 codex mcp add harness-web -- npx -y @avifen/harness-web-mcp
 ```
 
-From the next npm release this package is `@avifen/harness-web-mcp`. `@agent-sh/harness-web-mcp` stays at its last published version, 0.2.2.
+This package is now `@avifen/harness-web-mcp`. `@agent-sh/harness-web-mcp` stays at its last published version, 0.2.2.
 
 Restart the agent (in Claude Code, `/mcp` reconnects). The tools show up as `mcp__harness-web__websearch` and `mcp__harness-web__webfetch` in Claude Code, and as `harness-web` tools in Codex.
 

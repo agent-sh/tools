@@ -21,7 +21,7 @@ SSRF defenses stay on; `HARNESS_WEB_FETCH_ALLOW_LOOPBACK=1` opts into localhost.
 npm install @avifen/harness-webfetch
 ```
 
-From the next npm release this package is `@avifen/harness-webfetch`. `@agent-sh/harness-webfetch` stays at its last published version, 0.9.2.
+This package is now `@avifen/harness-webfetch`. `@agent-sh/harness-webfetch` stays at its last published version, 0.9.2.
 
 Requires Node 22.22.2+, 24.15.0+ or 26+.
 

@@ -21,7 +21,7 @@ Search works with no API key. Add a Brave, Tavily or SearXNG backend with an env
 npm install @avifen/harness-websearch
 ```
 
-From the next npm release this package is `@avifen/harness-websearch`. `@agent-sh/harness-websearch` stays at its last published version, 0.9.2.
+This package is now `@avifen/harness-websearch`. `@agent-sh/harness-websearch` stays at its last published version, 0.9.2.
 
 Requires Node ≥ 20.
 

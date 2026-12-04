@@ -10,7 +10,7 @@ Part of the [`@avifen/harness-*`](https://github.com/agent-sh/tools) monorepo â€
 npm install @avifen/harness-lsp
 ```
 
-From the next npm release this package is `@avifen/harness-lsp`. `@agent-sh/harness-lsp` stays at its last published version, 0.10.0.
+This package is now `@avifen/harness-lsp`. `@agent-sh/harness-lsp` stays at its last published version, 0.10.0.
 
 Requires Node â‰¥ 20.
 
