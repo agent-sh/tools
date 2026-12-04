@@ -1,6 +1,6 @@
 {
   "name": "@avifen/harness-web-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP stdio server exposing @avifen/harness-websearch and @avifen/harness-webfetch to Claude Code, Codex and any MCP client: keyless web search plus SSRF-safe fetch with markdown extraction",
   "keywords": [
     "mcp",

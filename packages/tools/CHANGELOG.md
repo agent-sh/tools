@@ -1,5 +1,23 @@
 # @avifen/harness-tools
 
+## 0.10.1
+
+### Patch Changes
+
+- 152b719: Publish under the `@avifen` npm scope. Every `@agent-sh/harness-*` package is now `@avifen/harness-*` with the same suffix, and the old names stay at their last published versions. Only the scope changes: update install lines and imports, the API is the same.
+- Updated dependencies [152b719]
+  - @avifen/harness-core@0.10.1
+  - @avifen/harness-read@0.10.1
+  - @avifen/harness-write@0.10.1
+  - @avifen/harness-grep@0.10.1
+  - @avifen/harness-glob@0.10.1
+  - @avifen/harness-bash@0.10.1
+  - @avifen/harness-batch@0.1.4
+  - @avifen/harness-webfetch@0.10.1
+  - @avifen/harness-websearch@0.10.1
+  - @avifen/harness-lsp@0.10.1
+  - @avifen/harness-skill@0.10.1
+
 ## 0.10.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@avifen/harness-core",
-  "version": "0.9.2",
+  "version": "0.10.1",
   "description": "Shared types, permissions, ledger, cache, and LLM tool-adapter emitters for @avifen/harness-* tools",
   "keywords": [
     "ai",
