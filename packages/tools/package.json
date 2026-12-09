@@ -128,10 +128,10 @@
     "@avifen/harness-lsp": "workspace:*",
     "@avifen/harness-skill": "workspace:*",
     "@avifen/harness-batch": "workspace:*",
-    "typebox": "1.4.7"
+    "typebox": "1.4.8"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
     "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
     "tsup": "^9.0.0",

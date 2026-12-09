@@ -55,8 +55,8 @@
   },
   "dependencies": {
     "@avifen/harness-core": "workspace:*",
-    "undici": "^7.30.2",
-    "valibot": "^1.5.0"
+    "undici": "^7.30.5",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
