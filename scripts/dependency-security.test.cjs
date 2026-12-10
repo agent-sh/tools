@@ -59,3 +59,10 @@ test('Changesets workspace discovery still reads every pnpm package', async () =
   assert.ok(expected.length > 0);
   assert.deepEqual(result.packages.map(pkg => pkg.packageJson.name).sort(), expected.sort());
 });
+
+test('lockfile resolves minimatch above GHSA-3924-r96c-gp9w', async () => {
+  const lockfile = await readFile(path.join(root, 'pnpm-lock.yaml'), 'utf8');
+  assert.doesNotMatch(lockfile, /minimatch@11\.0\.[6-9]:\n/);
+  assert.doesNotMatch(lockfile, /minimatch: 11\.0\.[6-9]\n/);
+  assert.match(lockfile, /minimatch@11\.0\.12:/);
+});
