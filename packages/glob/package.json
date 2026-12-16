@@ -59,7 +59,7 @@
     "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/picomatch": "^4.0.3",
     "@typescript/native": "npm:typescript@^7.0.2",
     "tsup": "^9.0.0",

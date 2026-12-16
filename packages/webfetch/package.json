@@ -57,14 +57,14 @@
   "dependencies": {
     "@avifen/harness-core": "workspace:*",
     "@mozilla/readability": "^0.6.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "turndown": "^7.2.5",
     "undici": "^7.30.5",
     "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.5",
     "@typescript/native": "npm:typescript@^7.0.2",
     "tsup": "^9.0.0",
