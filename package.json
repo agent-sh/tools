@@ -61,7 +61,8 @@
       "hono@>=3.12.0 <4.13.16": ">=4.13.18",
       "minimatch@>=11.0.0 <11.0.12": ">=11.0.12 <12",
       "minimatch@11.0.9": "11.0.12",
-      "cross-spawn@>=7.0.0 <7.1.2": ">=7.1.2 <8"
+      "cross-spawn@>=7.0.0 <7.1.2": ">=7.1.2 <8",
+      "vite": "7.3.8"
     },
     "packageExtensions": {
       "typescript-language-server": {

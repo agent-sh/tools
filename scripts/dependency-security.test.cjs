@@ -66,3 +66,9 @@ test('lockfile resolves minimatch above GHSA-3924-r96c-gp9w', async () => {
   assert.doesNotMatch(lockfile, /minimatch: 11\.0\.[6-9]\n/);
   assert.match(lockfile, /minimatch@11\.0\.12:/);
 });
+
+test('lockfile resolves vite at the GHSA-p4f5-76q4-ffq7 patch', async () => {
+  const lockfile = await readFile(path.join(root, 'pnpm-lock.yaml'), 'utf8');
+  assert.doesNotMatch(lockfile, /vite@7\.3\.[0-7][(@:]/);
+  assert.match(lockfile, /vite@7\.3\.8:/);
+});
