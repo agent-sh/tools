@@ -57,7 +57,7 @@
   "dependencies": {
     "@avifen/harness-core": "workspace:*",
     "@mozilla/readability": "^0.6.0",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "turndown": "^7.2.5",
     "undici": "^7.30.5",
     "valibot": "^1.6.0"

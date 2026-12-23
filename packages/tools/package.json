@@ -128,7 +128,7 @@
     "@avifen/harness-lsp": "workspace:*",
     "@avifen/harness-skill": "workspace:*",
     "@avifen/harness-batch": "workspace:*",
-    "typebox": "1.4.9"
+    "typebox": "1.4.10"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "^1.10.0",
