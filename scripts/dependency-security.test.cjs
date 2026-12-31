@@ -60,11 +60,13 @@ test('Changesets workspace discovery still reads every pnpm package', async () =
   assert.deepEqual(result.packages.map(pkg => pkg.packageJson.name).sort(), expected.sort());
 });
 
-test('lockfile resolves minimatch above GHSA-3924-r96c-gp9w', async () => {
+test('lockfile resolves minimatch at or above the GHSA-69rp-mmxg-f33g fix', async () => {
   const lockfile = await readFile(path.join(root, 'pnpm-lock.yaml'), 'utf8');
-  assert.doesNotMatch(lockfile, /minimatch@11\.0\.[6-9]:\n/);
-  assert.doesNotMatch(lockfile, /minimatch: 11\.0\.[6-9]\n/);
-  assert.match(lockfile, /minimatch@11\.0\.12:/);
+  const versions = [...lockfile.matchAll(/^  minimatch@(\d+)\.(\d+)\.(\d+):$/gm)].map(match => match.slice(1).map(Number));
+  assert.ok(versions.length > 0);
+  for (const [major, minor, patch] of versions) {
+    assert.ok(major === 11 && (minor > 0 || patch >= 25), `minimatch ${major}.${minor}.${patch} is below 11.0.25`);
+  }
 });
 
 test('lockfile resolves vite at the GHSA-p4f5-76q4-ffq7 patch', async () => {
